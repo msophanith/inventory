@@ -33,6 +33,7 @@ export const createProductSchema = (t?: Translator) =>
     quantity: yup.number().required().min(0),
     minStock: yup.number().required().min(0),
     shelf: yup.string().default(''),
+    imageUrl: yup.string().optional(),
     unit: yup.string().required(),
   });
 

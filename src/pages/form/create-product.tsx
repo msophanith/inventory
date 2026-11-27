@@ -42,6 +42,7 @@ const CreateProductPage = () => {
         description: data?.description ?? '',
         category: data?.category ?? '',
         shelf: data?.shelf ?? '',
+        imageUrl: data?.imageUrl ?? '',
       };
     }
 
@@ -56,6 +57,7 @@ const CreateProductPage = () => {
       description: '',
       category: '',
       shelf: '',
+      imageUrl: '',
       name: '',
     };
   };
