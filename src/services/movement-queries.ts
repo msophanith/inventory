@@ -1,9 +1,20 @@
 import { supabase } from '@/utils/supabase';
-import type { Movement, MovementFilter, TodaySaleSummary } from './movement.types';
+import { getMoment } from '@/utils/date';
+import {
+  calculateSaleMovement,
+  getSaleOrderKey,
+} from '@/utils/financial-calculator';
+import type {
+  Movement,
+  MovementFilter,
+  TodaySaleSummary,
+} from './movement.types';
 
 const TABLE_NAME = 'StockMovement';
 
-export async function fetchAllMovements(filters?: MovementFilter): Promise<Movement[]> {
+export async function fetchAllMovements(
+  filters?: MovementFilter,
+): Promise<Movement[]> {
   const PAGE_SIZE = 1000;
   let allMovements: Movement[] = [];
   let from = 0;
@@ -49,7 +60,9 @@ export async function fetchAllMovements(filters?: MovementFilter): Promise<Movem
   return allMovements;
 }
 
-export async function fetchMovementsByProductId(productId: string): Promise<Movement[]> {
+export async function fetchMovementsByProductId(
+  productId: string,
+): Promise<Movement[]> {
   const { data, error } = await supabase
     .from(TABLE_NAME)
     .select('*, product:Product(name)')
@@ -77,66 +90,59 @@ export async function fetchMovementById(id: number): Promise<Movement | null> {
   return data;
 }
 
-export async function fetchTodaySaleSummary(targetDate: Date = new Date()): Promise<TodaySaleSummary> {
-  const start = new Date(targetDate);
-  start.setHours(0, 0, 0, 0);
+export async function fetchTodaySaleSummary(
+  targetDate: Date = new Date(),
+): Promise<TodaySaleSummary> {
+  const day = getMoment(targetDate);
+  if (!day) throw new RangeError('Invalid sales summary date');
 
-  const end = new Date(targetDate);
-  end.setHours(23, 59, 59, 999);
-
-  const { data, error } = await supabase
-    .from(TABLE_NAME)
-    .select(
-      'quantity, unitPrice, type, isDamaged, reference, product:Product(buyPrice, sellPrice)',
-    )
-    .in('type', ['OUT', 'RETURN'])
-    .gte('createdAt', start.toISOString())
-    .lte('createdAt', end.toISOString());
-
-  if (error) {
-    throw new Error(error.message);
-  }
-
-  interface TodayMovementItem {
-    quantity: number;
-    unitPrice?: number | null;
-    type: string;
-    isDamaged?: boolean | null;
-    reference?: string | null;
-    product?: {
-      buyPrice?: number | null;
-      sellPrice?: number | null;
-    } | null;
-  }
-
-  const movements = (data ?? []) as unknown as TodayMovementItem[];
+  const start = day.startOf('day').toISOString();
+  const end = day.add(1, 'day').toISOString();
 
   let totalSales = 0;
   let totalItemsSold = 0;
-  let totalOrders = 0;
+  const orderKeys = new Set<string>();
+  const pageSize = 1000;
 
-  for (const item of movements) {
-    const isDamaged = Boolean(
-      item.isDamaged || item.reference?.toLowerCase() === 'damage',
-    );
-    const qty = Math.abs(item.quantity || 0);
-    const sellPrice = item.unitPrice ?? item.product?.sellPrice ?? 0;
+  for (let offset = 0; ; offset += pageSize) {
+    const { data, error } = await supabase
+      .from(TABLE_NAME)
+      .select(
+        'id, quantity, unitPrice, type, isDamaged, reference, note, product:Product(sellPrice)',
+      )
+      .in('type', ['OUT', 'RETURN'])
+      .gte('createdAt', start)
+      .lt('createdAt', end)
+      .order('id')
+      .range(offset, offset + pageSize - 1);
 
-    if (item.type === 'OUT') {
-      if (!isDamaged) {
-        totalSales += qty * sellPrice;
-        totalItemsSold += qty;
-        totalOrders += 1;
-      }
-    } else if (item.type === 'RETURN') {
-      totalSales -= qty * sellPrice;
-      totalItemsSold -= qty;
+    if (error) throw new Error(error.message);
+
+    type TodayMovement = Pick<
+      Movement,
+      | 'id'
+      | 'quantity'
+      | 'unitPrice'
+      | 'type'
+      | 'isDamaged'
+      | 'reference'
+      | 'note'
+    > & { product: { sellPrice: number | null } | null };
+    const movements = (data ?? []) as unknown as TodayMovement[];
+
+    for (const item of movements) {
+      const calc = calculateSaleMovement(item);
+      totalSales += calc.sales;
+      totalItemsSold += calc.quantitySold - calc.quantityReturned;
+      if (calc.quantitySold > 0) orderKeys.add(getSaleOrderKey(item));
     }
+
+    if (movements.length < pageSize) break;
   }
 
   return {
     totalSales: Math.round(totalSales * 100) / 100,
-    totalOrders,
+    totalOrders: orderKeys.size,
     totalItemsSold: Math.max(0, totalItemsSold),
   };
 }

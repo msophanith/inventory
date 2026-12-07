@@ -1,6 +1,13 @@
 import type { Movement } from '@/services/movement';
-import type { CalculatedMovementItem, MonthOption } from '@/features/report/types/report.types';
+import type {
+  CalculatedMovementItem,
+  MonthOption,
+} from '@/features/report/types/report.types';
 import { formatDate } from '@/utils/date';
+import {
+  calculateNetProfit,
+  calculateSaleMovement,
+} from '@/utils/financial-calculator';
 import {
   calculateProductReport,
   calculateReportSummary,
@@ -52,44 +59,12 @@ export function filterMovementsByMonth(
  * Compute detailed sale, cost, and margin for a single movement item.
  */
 export function calculateMovementItem(item: Movement): CalculatedMovementItem {
-  const buyPrice = item.product?.buyPrice ?? 0;
-  const sellPrice = item.product?.sellPrice ?? 0;
-  const unitPrice = item.unitPrice ?? sellPrice;
-  const quantity = Math.abs(item.quantity || 0);
-
-  const isDamaged = Boolean(
-    item.isDamaged || item.reference?.toLowerCase() === 'damage',
-  );
-  let effectiveSaleAmount = 0;
-  let effectiveCostAmount = 0;
-  let effectiveMarginAmount = 0;
-
-  if (item.type === 'OUT') {
-    if (isDamaged) {
-      effectiveSaleAmount = 0;
-      effectiveCostAmount = quantity * buyPrice;
-      effectiveMarginAmount = -effectiveCostAmount;
-    } else {
-      effectiveSaleAmount = quantity * unitPrice;
-      effectiveCostAmount = quantity * buyPrice;
-      effectiveMarginAmount = effectiveSaleAmount - effectiveCostAmount;
-    }
-  } else if (item.type === 'RETURN') {
-    if (isDamaged) {
-      effectiveSaleAmount = -(quantity * unitPrice);
-      effectiveCostAmount = 0;
-      effectiveMarginAmount = effectiveSaleAmount - effectiveCostAmount;
-    } else {
-      effectiveSaleAmount = -(quantity * unitPrice);
-      effectiveCostAmount = -(quantity * buyPrice);
-      effectiveMarginAmount = effectiveSaleAmount - effectiveCostAmount;
-    }
-  }
-
+  const { sales, costOfGoods, damageLoss } = calculateSaleMovement(item);
   return {
     ...item,
-    effectiveSaleAmount,
-    effectiveCostAmount,
-    effectiveMarginAmount,
+    effectiveSaleAmount: sales,
+    effectiveCostAmount: costOfGoods,
+    effectiveDamageLoss: damageLoss,
+    effectiveMarginAmount: calculateNetProfit(sales, costOfGoods, damageLoss),
   };
 }

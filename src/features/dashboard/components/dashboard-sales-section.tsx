@@ -81,19 +81,19 @@ export function DashboardSalesSection({ movements, isLoading }: Props) {
           footerText={t('reports.netRevenueAfterReturns')}
         />
 
-        {/* 2. Gross Profit & Margin */}
+        {/* 2. Net Profit & Margin */}
         <DashboardSalesCard
-          title={t('reports.todayGrossProfit')}
+          title={t('reports.todayNetProfit')}
           theme='teal'
           icon={TrendingUp}
-          mainValue={isLoading ? '...' : formatCurrencyUsd(stats.grossProfit)}
+          mainValue={isLoading ? '...' : formatCurrencyUsd(stats.netProfit)}
           subBadge={
             <div className='flex items-center gap-1.5 flex-wrap'>
               <span className='inline-flex items-center rounded-lg bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 border border-emerald-200/60'>
                 {stats.marginRate}% {t('reports.margin')}
               </span>
               <span className='text-[11px] font-semibold text-slate-500'>
-                {formatCurrencyKhr(stats.grossProfit)}
+                {formatCurrencyKhr(stats.netProfit)}
               </span>
               {stats.totalDamageLoss > 0 && (
                 <span

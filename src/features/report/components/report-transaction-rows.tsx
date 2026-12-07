@@ -2,6 +2,7 @@ import type { Movement } from '@/services/movement';
 import { calculateMovementItem } from '@/features/report/utils/report-calculator';
 import { formatDateTime } from '@/utils/date';
 import { formatCurrencyKhr, formatCurrencyUsd } from '@/utils/currency';
+import { isDamagedMovement } from '@/utils/financial-calculator';
 
 interface Props {
   readonly data: Movement[];
@@ -31,9 +32,7 @@ export function ReportTransactionRows({ data, loading }: Props) {
 
   return data.map((rawItem) => {
     const calc = calculateMovementItem(rawItem);
-    const isDamaged = Boolean(
-      rawItem.isDamaged || rawItem.reference?.toLowerCase() === 'damage',
-    );
+    const isDamaged = isDamagedMovement(rawItem);
     const dateFormatted = formatDateTime(rawItem.createdAt);
 
     const typeBadgeClass =
@@ -62,7 +61,8 @@ export function ReportTransactionRows({ data, loading }: Props) {
             {rawItem.product?.name || rawItem.productId}
           </p>
           <p className='text-xs text-slate-500'>
-            Buy: {formatCurrencyUsd(buyPrice)} | Sell: {formatCurrencyUsd(unitPrice)}
+            Buy: {formatCurrencyUsd(buyPrice)} | Sell:{' '}
+            {formatCurrencyUsd(unitPrice)}
           </p>
         </td>
 

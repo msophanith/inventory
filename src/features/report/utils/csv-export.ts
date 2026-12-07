@@ -20,8 +20,6 @@ export async function exportReportToCsv(
     'Total Damage Amount',
     'Total Sales',
     'Total Cost',
-    'Net Margin',
-    'Margin %',
   ];
 
   const rows = productReports.map((p) => [
@@ -35,8 +33,6 @@ export async function exportReportToCsv(
     (p.totalDamage ?? (p.quantityDamaged * p.buyPrice)).toFixed(2),
     p.totalSales.toFixed(2),
     p.totalCost.toFixed(2),
-    p.netMargin.toFixed(2),
-    `"${p.marginPercentage.toFixed(2)}%"`,
   ]);
 
   const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');

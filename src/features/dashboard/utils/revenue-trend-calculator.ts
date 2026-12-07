@@ -1,5 +1,6 @@
 import type { Movement } from '@/services/movement';
 import { formatDate } from '@/utils/date';
+import { calculateSaleMovement } from '@/utils/financial-calculator';
 
 export type RevenueRange = 7 | 14 | 30;
 
@@ -27,19 +28,8 @@ export function buildDailyRevenue(
     labels.push(label);
 
     const dayTotal = movements
-      .filter(
-        (m) =>
-          m.type === 'OUT' &&
-          !m.isDamaged &&
-          formatDate(m.createdAt, 'yyyy-MM-dd', '') === key,
-      )
-      .reduce(
-        (sum, m) =>
-          sum +
-          Math.abs(m.quantity || 0) *
-            (m.unitPrice ?? m.product?.sellPrice ?? 0),
-        0,
-      );
+      .filter((m) => formatDate(m.createdAt, 'yyyy-MM-dd', '') === key)
+      .reduce((sum, m) => sum + calculateSaleMovement(m).sales, 0);
 
     values.push(dayTotal);
   }

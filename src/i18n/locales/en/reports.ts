@@ -32,14 +32,19 @@ export const reportsEn = {
   exportCenter: 'Export Center',
   chooseExportFormat: 'Choose an export format and report type',
   fullSalesMargin: 'Full Sales & Margin',
-  fullSalesMarginDesc: 'Complete breakdown of all sales, margins, and cost of goods. Formatted as a multi-sheet Excel file.',
+  fullSalesMarginDesc:
+    'Complete breakdown of all sales, margins, and cost of goods. Formatted as a multi-sheet Excel file.',
   monthlyStockIn: 'Monthly Stock In',
-  monthlyStockInDesc: 'Report of all stock purchased and added into inventory during the selected period.',
+  monthlyStockInDesc:
+    'Report of all stock purchased and added into inventory during the selected period.',
   newProductsAdded: 'New Products Added',
-  newProductsAddedDesc: 'List of all newly created product entries registered during this period.',
+  newProductsAddedDesc:
+    'List of all newly created product entries registered during this period.',
   monthlySummary: 'Monthly Summary',
-  monthlySummaryDesc: 'A flat CSV file of the product breakdown and margins for simple database imports.',
-  todaysSalesDesc: 'Quick snapshot of everything sold today. Useful for end-of-day reconciliation.',
+  monthlySummaryDesc:
+    'A flat CSV file of the product breakdown and margins for simple database imports.',
+  todaysSalesDesc:
+    'Quick snapshot of everything sold today. Useful for end-of-day reconciliation.',
   stockDistribution: 'Stock Distribution',
   stockDistributionDesc: 'Catalog health ratio across stock levels',
   healthy: 'Healthy',
@@ -66,7 +71,10 @@ export const reportsEn = {
   revenue: 'Revenue',
   costOfGoods: 'Cost of Goods',
   damageLoss: 'Damage / Loss',
-  salesVsMarginDesc: 'Vertical Bar Chart comparative analysis of revenue and profit margins',
+  salesProfitReconciliation: 'Sales and Profit Reconciliation',
+  salesMinusProfitEquals: 'Sales − Profit = COGS + Damage Loss',
+  salesVsMarginDesc:
+    'Vertical Bar Chart comparative analysis of revenue and profit margins',
   noSalesMarginData: 'No sales or margin data found for this view.',
   totalSalesAmount: 'Total Sales Amount',
   totalMarginAmount: 'Total Margin Amount',
@@ -86,10 +94,11 @@ export const reportsEn = {
   allTime: 'All Time',
   viewReport: 'View Report',
   todaySalesRevenue: "Today's Sales & Revenue",
-  todaySalesSubtitle: 'Real-time daily transaction velocity, profit margin, and sales volume',
+  todaySalesSubtitle:
+    'Real-time daily transaction velocity, profit margin, and sales volume',
   todayNetSales: "Today's Net Sales",
   netRevenueAfterReturns: 'Net revenue after returns',
-  todayGrossProfit: "Today's Gross Profit",
+  todayNetProfit: "Today's Net Profit",
   netProfitEarnedToday: 'Net profit earned today',
   ordersToday: 'Orders Today',
   avgPerOrder: 'Avg {avg} / order',

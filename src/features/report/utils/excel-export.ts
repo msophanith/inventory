@@ -1,7 +1,11 @@
 import * as XLSX from 'xlsx';
 import { formatDateTime } from '@/utils/date';
+import { isDamagedMovement } from '@/utils/financial-calculator';
 import type { Movement } from '@/services/movement';
-import type { MonthlyReportSummary, ProductReportItem } from '@/features/report/types/report.types';
+import type {
+  MonthlyReportSummary,
+  ProductReportItem,
+} from '@/features/report/types/report.types';
 import { calculateMovementItem } from './report-calculator';
 import { downloadFileWithOptionalPassword } from './export-helper';
 import { exportReportToCsv } from './csv-export';
@@ -43,8 +47,6 @@ export async function exportReportToExcel(
     ['Metric', 'Value'],
     ['Total Sales Amount', formatCurrency(summary.totalSales)],
     ['Total Cost of Goods (COGS)', formatCurrency(summary.totalCost)],
-    ['Net Profit Margin', formatCurrency(summary.netMargin)],
-    ['Margin Percentage', `${summary.marginPercentage.toFixed(2)}%`],
     ['Total Items Sold', summary.totalItemsSold],
     ['Total Items Returned', summary.totalItemsReturned],
     ['Total Items Damaged', summary.totalItemsDamaged],
@@ -67,8 +69,6 @@ export async function exportReportToExcel(
     'Total Damage Amount',
     'Total Sales',
     'Total Cost',
-    'Net Margin',
-    'Margin %',
   ];
 
   const productRows = productReports.map((p) => [
@@ -82,8 +82,6 @@ export async function exportReportToExcel(
     p.totalDamage ?? p.quantityDamaged * p.buyPrice,
     p.totalSales,
     p.totalCost,
-    p.netMargin,
-    `${p.marginPercentage.toFixed(2)}%`,
   ]);
 
   const productSheet = XLSX.utils.aoa_to_sheet([productHeader, ...productRows]);
@@ -101,14 +99,18 @@ export async function exportReportToExcel(
     'Buy Price',
     'Effective Sales',
     'Effective Cost',
-    'Effective Margin',
+    'Damage Loss',
     'Reason / Note',
   ];
 
   const txRows = movements.map((m) => {
     const calc = calculateMovementItem(m);
-    const dateFormatted = formatDateTime(m.createdAt, 'yyyy-MM-dd HH:mm:ss', '');
-    const isDamaged = Boolean(m.isDamaged || m.reference?.toLowerCase() === 'damage');
+    const dateFormatted = formatDateTime(
+      m.createdAt,
+      'yyyy-MM-dd HH:mm:ss',
+      '',
+    );
+    const isDamaged = isDamagedMovement(m);
 
     return [
       m.id,
@@ -121,7 +123,7 @@ export async function exportReportToExcel(
       m.product?.buyPrice ?? 0,
       calc.effectiveSaleAmount,
       calc.effectiveCostAmount,
-      calc.effectiveMarginAmount,
+      calc.effectiveDamageLoss,
       m.reference || m.note || '',
     ];
   });

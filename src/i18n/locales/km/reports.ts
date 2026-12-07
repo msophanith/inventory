@@ -32,14 +32,19 @@ export const reportsKm = {
   exportCenter: 'មជ្ឈមណ្ឌលទាញយក',
   chooseExportFormat: 'ជ្រើសរើសទម្រង់ទាញយក និងប្រភេទរបាយការណ៍',
   fullSalesMargin: 'ការលក់ និងប្រាក់ចំណេញពេញលេញ',
-  fullSalesMarginDesc: 'ការវិភាគលម្អិតនៃការលក់ ប្រាក់ចំណេញ និងថ្លៃដើមទំនិញ។ ជាទម្រង់ Excel ច្រើនសន្លឹក។',
+  fullSalesMarginDesc:
+    'ការវិភាគលម្អិតនៃការលក់ ប្រាក់ចំណេញ និងថ្លៃដើមទំនិញ។ ជាទម្រង់ Excel ច្រើនសន្លឹក។',
   monthlyStockIn: 'ទំនិញចូលស្តុកប្រចាំខែ',
-  monthlyStockInDesc: 'របាយការណ៍នៃទំនិញទាំងអស់ដែលបានទិញ និងបញ្ចូលក្នុងស្តុកក្នុងកំឡុងពេលដែលបានជ្រើសរើស។',
+  monthlyStockInDesc:
+    'របាយការណ៍នៃទំនិញទាំងអស់ដែលបានទិញ និងបញ្ចូលក្នុងស្តុកក្នុងកំឡុងពេលដែលបានជ្រើសរើស។',
   newProductsAdded: 'ផលិតផលថ្មីដែលបានបន្ថែម',
-  newProductsAddedDesc: 'បញ្ជីនៃផលិតផលថ្មីទាំងអស់ដែលបានចុះឈ្មោះក្នុងកំឡុងពេលនេះ។',
+  newProductsAddedDesc:
+    'បញ្ជីនៃផលិតផលថ្មីទាំងអស់ដែលបានចុះឈ្មោះក្នុងកំឡុងពេលនេះ។',
   monthlySummary: 'សេចក្តីសង្ខេបប្រចាំខែ',
-  monthlySummaryDesc: 'ឯកសារ CSV នៃទំនិញ និងប្រាក់ចំណេញសម្រាប់ការនាំចូលទៅក្នុងមូលដ្ឋានទិន្នន័យ។',
-  todaysSalesDesc: 'សេចក្តីសង្ខេបនៃការលក់ទាំងអស់ថ្ងៃនេះ។ មានប្រយោជន៍សម្រាប់ការផ្ទៀងផ្ទាត់ចុងថ្ងៃ។',
+  monthlySummaryDesc:
+    'ឯកសារ CSV នៃទំនិញ និងប្រាក់ចំណេញសម្រាប់ការនាំចូលទៅក្នុងមូលដ្ឋានទិន្នន័យ។',
+  todaysSalesDesc:
+    'សេចក្តីសង្ខេបនៃការលក់ទាំងអស់ថ្ងៃនេះ។ មានប្រយោជន៍សម្រាប់ការផ្ទៀងផ្ទាត់ចុងថ្ងៃ។',
   stockDistribution: 'ការបែងចែកស្ដុក',
   stockDistributionDesc: 'សមាមាត្រសុខភាពទំនិញតាមកម្រិតស្ដុក',
   healthy: 'ល្អ',
@@ -66,6 +71,8 @@ export const reportsKm = {
   revenue: 'ចំណូល',
   costOfGoods: 'ថ្លៃដើម',
   damageLoss: 'ការខូចខាត / ការបាត់បង់',
+  salesProfitReconciliation: 'ការផ្ទៀងផ្ទាត់ការលក់ និងប្រាក់ចំណេញ',
+  salesMinusProfitEquals: 'ការលក់ − ប្រាក់ចំណេញ = ថ្លៃដើម + ការខូចខាត',
   salesVsMarginDesc: 'ការវិភាគប្រៀបធៀបចំណូល និងប្រាក់ចំណេញ (តារាងបញ្ឈរ)',
   noSalesMarginData: 'រកមិនឃើញទិន្នន័យលក់ ឬប្រាក់ចំណេញទេ។',
   totalSalesAmount: 'ចំនួនលក់សរុប',
@@ -86,10 +93,11 @@ export const reportsKm = {
   allTime: 'ទាំងអស់',
   viewReport: 'មើលរបាយការណ៍',
   todaySalesRevenue: 'ចំណូល និងការលក់ថ្ងៃនេះ',
-  todaySalesSubtitle: 'ទិន្នន័យលក់ ប្រាក់ចំណេញ និងបរិមាណប្រតិបត្តិការប្រចាំថ្ងៃជាក់ស្តែង',
+  todaySalesSubtitle:
+    'ទិន្នន័យលក់ ប្រាក់ចំណេញ និងបរិមាណប្រតិបត្តិការប្រចាំថ្ងៃជាក់ស្តែង',
   todayNetSales: 'ចំណូលលក់សុទ្ធថ្ងៃនេះ',
   netRevenueAfterReturns: 'ចំណូលសុទ្ធបន្ទាប់ពីដកការប្តូរ/សងវិញ',
-  todayGrossProfit: 'ប្រាក់ចំណេញថ្ងៃនេះ',
+  todayNetProfit: 'ប្រាក់ចំណេញសុទ្ធថ្ងៃនេះ',
   netProfitEarnedToday: 'ប្រាក់ចំណេញដែលទទួលបានថ្ងៃនេះ',
   ordersToday: 'ការបញ្ជាទិញថ្ងៃនេះ',
   avgPerOrder: 'មធ្យម {avg} / ការកុម្ម៉ង់',
@@ -98,7 +106,8 @@ export const reportsKm = {
   units: 'ឯកតា',
   inventoryStockMovedOut: 'ទំនិញដែលបានដកចេញពីស្តុក',
   inventoryHealthValuation: 'សុខភាពស្ដុក និងការវាយតម្លៃ',
-  inventoryHealthDesc: 'តម្លៃស្ដុកជាក់ស្តែង សមាមាត្រទំនិញ និងការដាស់តឿនបញ្ជូលស្តុក',
+  inventoryHealthDesc:
+    'តម្លៃស្ដុកជាក់ស្តែង សមាមាត្រទំនិញ និងការដាស់តឿនបញ្ជូលស្តុក',
   nearingThreshold: '{count} ជិតដល់កម្រិតកំណត់',
   zeroBalance: '{count} ទំនិញអស់ពីស្តុក (០)',
   restockAction: 'បញ្ចូលស្តុក',

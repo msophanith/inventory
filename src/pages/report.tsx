@@ -28,12 +28,6 @@ export function ReportPage() {
     productReports,
     monthlyMovements,
     rawMovements,
-    dateMode,
-    setDateMode,
-    customStart,
-    setCustomStart,
-    customEnd,
-    setCustomEnd,
     handleExportExcel,
     handleExportCsv,
     handleExportTodayCsv,
@@ -81,12 +75,6 @@ export function ReportPage() {
         onOpenExportCenter={() => setIsExportCenterOpen(true)}
         onRefresh={() => refetch()}
         isRefreshing={isLoading}
-        dateMode={dateMode}
-        onDateModeChange={setDateMode}
-        customStart={customStart}
-        customEnd={customEnd}
-        onCustomStartChange={setCustomStart}
-        onCustomEndChange={setCustomEnd}
       />
 
       {/* Export Center & Password Modals */}

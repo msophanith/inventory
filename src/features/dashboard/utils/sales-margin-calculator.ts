@@ -1,6 +1,6 @@
 import type { Movement } from '@/services/movement';
-import { calculateMovementItem } from '@/features/report/utils/report-calculator';
 import { formatDate } from '@/utils/date';
+import { calculateNetProfit, calculateSaleMovement } from '@/utils/financial-calculator';
 
 export type GroupByPeriod = 'monthly' | 'daily' | 'category';
 
@@ -33,7 +33,7 @@ export function aggregateSalesAndMargin(
   movements.forEach((item) => {
     if (!item.createdAt || (item.type !== 'OUT' && item.type !== 'RETURN'))
       return;
-    const calc = calculateMovementItem(item);
+    const calc = calculateSaleMovement(item);
 
     let key: string;
     let label: string;
@@ -51,14 +51,6 @@ export function aggregateSalesAndMargin(
 
     if (!key) return;
 
-    const quantity = Math.abs(item.quantity || 0);
-    const isDamaged = Boolean(
-      item.isDamaged || item.reference?.toLowerCase() === 'damage',
-    );
-    const damageCost = isDamaged
-      ? quantity * (item.product?.buyPrice ?? 0)
-      : 0;
-
     const existing = map.get(key) || {
       label,
       sales: 0,
@@ -67,11 +59,9 @@ export function aggregateSalesAndMargin(
       count: 0,
     };
 
-    existing.sales += calc.effectiveSaleAmount;
-    existing.cost += calc.effectiveCostAmount;
-    if (isDamaged) {
-      existing.damage += damageCost;
-    }
+    existing.sales += calc.sales;
+    existing.cost += calc.costOfGoods;
+    existing.damage += calc.damageLoss;
     existing.count += 1;
 
     map.set(key, existing);
@@ -90,13 +80,13 @@ export function aggregateSalesAndMargin(
     const data = map.get(k)!;
     const totalSales = data.sales;
     const totalCost = data.cost;
-    const totalMargin = totalSales - totalCost;
+    const totalMargin = calculateNetProfit(totalSales, totalCost, data.damage);
     const marginPct = totalSales > 0 ? (totalMargin / totalSales) * 100 : 0;
     return {
       key: k,
       label: data.label,
-      totalSales: Math.max(0, totalSales),
-      totalCost: Math.max(0, totalCost),
+      totalSales,
+      totalCost,
       totalMargin,
       totalDamage: data.damage,
       marginPct,

@@ -40,5 +40,5 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         </AuthProvider>
       </QueryClientProvider>
     </HelmetProvider>
-  </React.StrictMode>,
+  </React.StrictMode>
 );

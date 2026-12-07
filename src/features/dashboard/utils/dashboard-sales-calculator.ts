@@ -6,10 +6,10 @@ import {
   isCurrentMonth,
 } from '@/utils/date';
 import {
+  calculateNetProfit,
+  calculateSaleMovement,
   getSaleOrderKey,
-  isDamagedMovement,
-  isSaleOutMovement,
-} from './sale-movement';
+} from '@/utils/financial-calculator';
 
 export type DashboardSalesFilter =
   | 'TODAY'
@@ -25,7 +25,7 @@ export interface DashboardSalesStats {
   totalItemsSold: number;
   totalCost: number;
   totalDamageLoss: number;
-  grossProfit: number;
+  netProfit: number;
   marginRate: number;
 }
 
@@ -49,42 +49,25 @@ export function calculateDashboardSales(
   const orderKeys = new Set<string>();
 
   for (const item of filtered) {
-    const qty = Math.abs(item.quantity || 0);
-    const buyPrice = item.product?.buyPrice ?? 0;
-    const sellPrice = item.unitPrice ?? item.product?.sellPrice ?? 0;
-    const isDamaged = isDamagedMovement(item);
-
-    if (isSaleOutMovement(item)) {
-      totalSales += qty * sellPrice;
-      totalCost += qty * buyPrice;
-      totalItemsSold += qty;
-      orderKeys.add(getSaleOrderKey(item));
-    } else if (item.type === 'OUT' && isDamaged) {
-      const costPerUnit = buyPrice > 0 ? buyPrice : (item.unitPrice ?? sellPrice);
-      totalDamageLoss += qty * costPerUnit;
-    } else if (item.type === 'RETURN') {
-      totalSales -= qty * sellPrice;
-      totalItemsSold -= qty;
-      if (isDamaged) {
-        const costPerUnit = buyPrice > 0 ? buyPrice : (item.unitPrice ?? sellPrice);
-        totalDamageLoss += qty * costPerUnit;
-      } else {
-        totalCost -= qty * buyPrice;
-      }
-    }
+    const calc = calculateSaleMovement(item);
+    totalSales += calc.sales;
+    totalCost += calc.costOfGoods;
+    totalDamageLoss += calc.damageLoss;
+    totalItemsSold += calc.quantitySold - calc.quantityReturned;
+    if (calc.quantitySold > 0) orderKeys.add(getSaleOrderKey(item));
   }
 
-  const grossProfit = Math.max(0, totalSales - totalCost - totalDamageLoss);
+  const netProfit = calculateNetProfit(totalSales, totalCost, totalDamageLoss);
   const marginRate =
-    totalSales > 0 ? Math.round((grossProfit / totalSales) * 100) : 0;
+    totalSales > 0 ? Math.round((netProfit / totalSales) * 100) : 0;
 
   return {
-    totalSales: Math.max(0, Math.round(totalSales * 100) / 100),
+    totalSales,
     totalOrders: orderKeys.size,
     totalItemsSold: Math.max(0, totalItemsSold),
-    totalCost: Math.max(0, Math.round(totalCost * 100) / 100),
-    totalDamageLoss: Math.round(totalDamageLoss * 100) / 100,
-    grossProfit: Math.round(grossProfit * 100) / 100,
+    totalCost,
+    totalDamageLoss,
+    netProfit,
     marginRate,
   };
 }

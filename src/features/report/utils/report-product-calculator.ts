@@ -1,6 +1,13 @@
 import type { Movement } from '@/services/movement';
-import type { MonthlyReportSummary, ProductReportItem } from '@/features/report/types/report.types';
-import { calculateMovementItem } from './report-calculator';
+import type {
+  MonthlyReportSummary,
+  ProductReportItem,
+} from '@/features/report/types/report.types';
+import {
+  calculateNetProfit,
+  calculateSaleMovement,
+  getSaleOrderKey,
+} from '@/utils/financial-calculator';
 
 export function calculateReportSummary(
   movements: Movement[],
@@ -11,38 +18,20 @@ export function calculateReportSummary(
   let totalItemsReturned = 0;
   let totalItemsDamaged = 0;
   let totalLosses = 0;
-  let orderCount = 0;
+  const orderKeys = new Set<string>();
 
-  movements.forEach((rawItem) => {
-    const calc = calculateMovementItem(rawItem);
-    const quantity = Math.abs(rawItem.quantity || 0);
-    const isDamaged = Boolean(
-      rawItem.isDamaged || rawItem.reference?.toLowerCase() === 'damage',
-    );
-    const itemDamageCost = quantity * (rawItem.product?.buyPrice ?? 0);
-
-    if (rawItem.type === 'OUT') {
-      if (isDamaged) {
-        totalItemsDamaged += quantity;
-        totalLosses += itemDamageCost;
-      } else {
-        totalItemsSold += quantity;
-        orderCount++;
-      }
-      totalCost += calc.effectiveCostAmount;
-      totalSales += calc.effectiveSaleAmount;
-    } else if (rawItem.type === 'RETURN') {
-      totalItemsReturned += quantity;
-      if (isDamaged) {
-        totalItemsDamaged += quantity;
-        totalLosses += itemDamageCost;
-      }
-      totalCost += calc.effectiveCostAmount;
-      totalSales += calc.effectiveSaleAmount;
-    }
+  movements.forEach((movement) => {
+    const calc = calculateSaleMovement(movement);
+    totalItemsSold += calc.quantitySold;
+    totalItemsReturned += calc.quantityReturned;
+    totalItemsDamaged += calc.quantityDamaged;
+    totalCost += calc.costOfGoods;
+    totalSales += calc.sales;
+    totalLosses += calc.damageLoss;
+    if (calc.quantitySold > 0) orderKeys.add(getSaleOrderKey(movement));
   });
 
-  const netMargin = totalSales - totalCost;
+  const netMargin = calculateNetProfit(totalSales, totalCost, totalLosses);
   const marginPercentage = totalSales > 0 ? (netMargin / totalSales) * 100 : 0;
 
   return {
@@ -54,7 +43,7 @@ export function calculateReportSummary(
     totalItemsReturned,
     totalItemsDamaged,
     totalLosses,
-    orderCount,
+    orderCount: orderKeys.size,
   };
 }
 
@@ -64,17 +53,14 @@ export function calculateProductReport(
   const productMap = new Map<string, ProductReportItem>();
 
   movements.forEach((rawItem) => {
-    if (!rawItem.productId && !rawItem.product?.id) return;
-    const calc = calculateMovementItem(rawItem);
-    const productId = rawItem.productId || rawItem.product?.id || 'unknown';
+    const productId = rawItem.productId ?? rawItem.product?.id;
+    if (!productId) return;
+
+    const calc = calculateSaleMovement(rawItem);
     const productName = rawItem.product?.name || `Product #${productId}`;
     const category = rawItem.product?.category || 'General';
     const buyPrice = rawItem.product?.buyPrice ?? 0;
     const sellPrice = rawItem.product?.sellPrice ?? 0;
-    const quantity = Math.abs(rawItem.quantity || 0);
-    const isDamaged = Boolean(
-      rawItem.isDamaged || rawItem.reference?.toLowerCase() === 'damage',
-    );
 
     if (!productMap.has(productId)) {
       productMap.set(productId, {
@@ -96,32 +82,24 @@ export function calculateProductReport(
 
     const item = productMap.get(productId)!;
 
-    if (rawItem.type === 'OUT') {
-      if (isDamaged) {
-        item.quantityDamaged += quantity;
-      } else {
-        item.quantitySold += quantity;
-      }
-      item.totalCost += calc.effectiveCostAmount;
-      item.totalSales += calc.effectiveSaleAmount;
-    } else if (rawItem.type === 'RETURN') {
-      item.quantityReturned += quantity;
-      if (isDamaged) {
-        item.quantityDamaged += quantity;
-      }
-      item.totalCost += calc.effectiveCostAmount;
-      item.totalSales += calc.effectiveSaleAmount;
-    }
+    item.quantitySold += calc.quantitySold;
+    item.quantityReturned += calc.quantityReturned;
+    item.quantityDamaged += calc.quantityDamaged;
+    item.totalSales += calc.sales;
+    item.totalCost += calc.costOfGoods;
+    item.totalDamage += calc.damageLoss;
   });
 
   const results = Array.from(productMap.values()).map((p) => {
-    const totalDamage = p.quantityDamaged * p.buyPrice;
-    const netMargin = p.totalSales - p.totalCost;
+    const netMargin = calculateNetProfit(
+      p.totalSales,
+      p.totalCost,
+      p.totalDamage,
+    );
     const marginPercentage =
       p.totalSales > 0 ? (netMargin / p.totalSales) * 100 : 0;
     return {
       ...p,
-      totalDamage,
       netMargin,
       marginPercentage,
     };

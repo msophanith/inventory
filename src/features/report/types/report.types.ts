@@ -42,6 +42,7 @@ export interface ReportFilter {
 export interface CalculatedMovementItem extends Movement {
   effectiveSaleAmount: number;
   effectiveCostAmount: number;
+  effectiveDamageLoss: number;
   effectiveMarginAmount: number;
   productDetails?: Product;
 }
