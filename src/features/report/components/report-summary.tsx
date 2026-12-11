@@ -19,10 +19,10 @@ interface Props {
 export function ReportSummary({ summary, monthLabel }: Props) {
   const { t } = useLanguage();
   const isMarginPositive = summary.netMargin >= 0;
-  const salesMinusProfit = summary.totalSales - summary.netMargin;
-  const cogsPlusDamage = summary.totalCost + summary.totalLosses;
+  const calculatedProfit =
+    summary.totalSales - summary.totalCost - summary.totalLosses;
   const isReconciled =
-    Math.abs(salesMinusProfit - cogsPlusDamage) < 0.005;
+    Math.abs(calculatedProfit - summary.netMargin) < 0.005;
 
   return (
     <div className='space-y-4'>
@@ -116,14 +116,14 @@ export function ReportSummary({ summary, monthLabel }: Props) {
             <p className='mt-1 text-lg font-black text-slate-900'>
               {formatCurrencyUsd(summary.totalSales)}
               {' − '}
-              {formatCurrencyUsd(summary.netMargin)}
-              {' = '}
               {formatCurrencyUsd(summary.totalCost)}
-              {' + '}
+              {' − '}
               {formatCurrencyUsd(summary.totalLosses)}
+              {' = '}
+              {formatCurrencyUsd(summary.netMargin)}
             </p>
             <p className='mt-1 text-xs font-bold text-slate-500'>
-              {t('reports.salesMinusProfitEquals')}
+              {t('reports.salesReconciliationFormula')}
             </p>
           </div>
           <div
@@ -133,9 +133,9 @@ export function ReportSummary({ summary, monthLabel }: Props) {
                 : 'border-rose-200 bg-rose-50 text-rose-800'
             }`}
           >
-            {formatCurrencyUsd(cogsPlusDamage)}
+            {formatCurrencyUsd(calculatedProfit)}
             <span className='ml-2 text-xs font-bold opacity-75'>
-              {formatCurrencyKhr(cogsPlusDamage)}
+              {formatCurrencyKhr(calculatedProfit)}
             </span>
           </div>
         </div>

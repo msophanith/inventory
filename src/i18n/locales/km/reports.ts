@@ -72,7 +72,7 @@ export const reportsKm = {
   costOfGoods: 'ថ្លៃដើម',
   damageLoss: 'ការខូចខាត / ការបាត់បង់',
   salesProfitReconciliation: 'ការផ្ទៀងផ្ទាត់ការលក់ និងប្រាក់ចំណេញ',
-  salesMinusProfitEquals: 'ការលក់ − ប្រាក់ចំណេញ = ថ្លៃដើម + ការខូចខាត',
+  salesReconciliationFormula: 'ការលក់ − ថ្លៃដើម − ការខូចខាត = ប្រាក់ចំណេញ',
   salesVsMarginDesc: 'ការវិភាគប្រៀបធៀបចំណូល និងប្រាក់ចំណេញ (តារាងបញ្ឈរ)',
   noSalesMarginData: 'រកមិនឃើញទិន្នន័យលក់ ឬប្រាក់ចំណេញទេ។',
   totalSalesAmount: 'ចំនួនលក់សរុប',

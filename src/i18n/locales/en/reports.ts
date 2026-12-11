@@ -72,7 +72,7 @@ export const reportsEn = {
   costOfGoods: 'Cost of Goods',
   damageLoss: 'Damage / Loss',
   salesProfitReconciliation: 'Sales and Profit Reconciliation',
-  salesMinusProfitEquals: 'Sales − Profit = COGS + Damage Loss',
+  salesReconciliationFormula: 'Sales − COGS − Damage Loss = Profit',
   salesVsMarginDesc:
     'Vertical Bar Chart comparative analysis of revenue and profit margins',
   noSalesMarginData: 'No sales or margin data found for this view.',
