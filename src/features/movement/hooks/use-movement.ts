@@ -7,8 +7,10 @@ import type {
   MovementFilter,
 } from '@/services/movement';
 import { useMovementStore } from '@/features/movement/store/use-movement-store';
+import { useLanguage } from '@/i18n/language-context';
 
 const useMovement = (filters?: MovementFilter) => {
+  const { t } = useLanguage();
   const queryClient = useQueryClient();
 
   const { data, isLoading } = useQuery({
@@ -57,10 +59,16 @@ const useMovement = (filters?: MovementFilter) => {
         queryClient.invalidateQueries({
           queryKey: ['product'],
         });
-        gooeyToast.success(`Stock ${type}!`);
+        const typeLabel =
+          type === 'IN'
+            ? t('movement.in')
+            : type === 'OUT'
+              ? t('movement.out')
+              : t('movement.return');
+        gooeyToast.success(t('movement.stockUpdated', { type: typeLabel }));
       },
       onError: (error) => {
-        gooeyToast.error(error?.message || 'Failed to update movement');
+        gooeyToast.error(error?.message || t('movement.updateFailed'));
       },
     });
 

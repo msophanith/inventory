@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ListFilter, Package, Search, X } from 'lucide-react';
 import type { Movement } from '@/services/movement';
 import type { ProductReportItem } from '@/features/report/types/report.types';
+import { useLanguage } from '@/i18n/language-context';
 import { ReportProductRows } from './report-product-rows';
 import { ReportTransactionRows } from './report-transaction-rows';
 import { ReportTablePagination } from './report-table-pagination';
@@ -21,6 +22,7 @@ export function ReportTable({
   onSearchChange,
   loading,
 }: Props) {
+  const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'PRODUCTS' | 'TRANSACTIONS'>('PRODUCTS');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
@@ -62,7 +64,7 @@ export function ReportTable({
             }`}
           >
             <Package size={16} className={activeTab === 'PRODUCTS' ? 'text-emerald-600' : 'text-slate-400'} />
-            <span>Product Breakdown ({productReports.length})</span>
+            <span>{t('reports.productBreakdownCount', { count: productReports.length })}</span>
           </button>
 
           <button
@@ -72,7 +74,7 @@ export function ReportTable({
             }`}
           >
             <ListFilter size={16} className={activeTab === 'TRANSACTIONS' ? 'text-emerald-600' : 'text-slate-400'} />
-            <span>Transaction Logs ({monthlyMovements.length})</span>
+            <span>{t('reports.transactionLogsCount', { count: monthlyMovements.length })}</span>
           </button>
         </div>
 
@@ -82,14 +84,14 @@ export function ReportTable({
             type='text'
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder='Search products or logs...'
+            placeholder={t('reports.searchProductsOrLogs')}
             className='w-full rounded-2xl border border-slate-200/80 bg-slate-50/60 pl-10 pr-9 py-2.5 text-xs sm:text-sm font-medium text-slate-800 shadow-xs transition-all hover:border-slate-300 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20'
           />
           {searchQuery && (
             <button
               onClick={() => handleSearchChange('')}
               className='absolute right-3 top-1/2 -translate-y-1/2 p-0.5 rounded-full text-slate-400 hover:bg-slate-200 hover:text-slate-700 transition'
-              title='Clear search'
+              title={t('common.clearSearch')}
             >
               <X size={14} />
             </button>
@@ -102,13 +104,13 @@ export function ReportTable({
           <table className='w-full border-collapse text-left text-xs sm:text-sm'>
             <thead>
               <tr className='border-b border-slate-200 bg-slate-50/90 text-xs font-black uppercase tracking-wider text-slate-600'>
-                <th className='px-6 py-4'>Product Details</th>
-                <th className='px-6 py-4'>Buy / Sell Price</th>
-                <th className='px-6 py-4 text-center'>Sold / Returned</th>
-                <th className='px-6 py-4 text-right'>Total Sales</th>
-                <th className='px-6 py-4 text-right'>Total Cost</th>
-                <th className='px-6 py-4 text-right'>Net Margin</th>
-                <th className='px-6 py-4 text-right'>Margin %</th>
+                <th className='px-6 py-4'>{t('reports.productDetails')}</th>
+                <th className='px-6 py-4'>{t('reports.buySellPrice')}</th>
+                <th className='px-6 py-4 text-center'>{t('reports.soldReturned')}</th>
+                <th className='px-6 py-4 text-right'>{t('reports.totalSales')}</th>
+                <th className='px-6 py-4 text-right'>{t('reports.totalCost')}</th>
+                <th className='px-6 py-4 text-right'>{t('reports.netMarginCol')}</th>
+                <th className='px-6 py-4 text-right'>{t('reports.marginPctCol')}</th>
               </tr>
             </thead>
             <tbody className='divide-y divide-slate-100'>
@@ -119,12 +121,12 @@ export function ReportTable({
           <table className='w-full border-collapse text-left text-xs sm:text-sm'>
             <thead>
               <tr className='border-b border-slate-200 bg-slate-50/90 text-xs font-black uppercase tracking-wider text-slate-600'>
-                <th className='px-6 py-4'>Date & ID</th>
-                <th className='px-6 py-4'>Product</th>
-                <th className='px-6 py-4'>Type & Condition</th>
-                <th className='px-6 py-4 text-center'>Qty</th>
-                <th className='px-6 py-4 text-right'>Effective Sale</th>
-                <th className='px-6 py-4 text-right'>Effective Margin</th>
+                <th className='px-6 py-4'>{t('reports.dateAndId')}</th>
+                <th className='px-6 py-4'>{t('movement.product')}</th>
+                <th className='px-6 py-4'>{t('reports.typeCondition')}</th>
+                <th className='px-6 py-4 text-center'>{t('movement.qtyShort')}</th>
+                <th className='px-6 py-4 text-right'>{t('reports.effectiveSale')}</th>
+                <th className='px-6 py-4 text-right'>{t('reports.effectiveMargin')}</th>
               </tr>
             </thead>
             <tbody className='divide-y divide-slate-100'>

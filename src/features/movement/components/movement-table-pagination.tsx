@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly page: number;
@@ -19,13 +20,14 @@ export function MovementTablePagination({
   onPageChange,
   onPageSizeChange,
 }: Props) {
+  const { t } = useLanguage();
   const startCount = totalItems > 0 ? (page - 1) * pageSize + 1 : 0;
   const endCount = Math.min(page * pageSize, totalItems);
 
   return (
     <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-3 border-t border-slate-100 text-xs text-slate-500 font-semibold'>
       <p>
-        Showing <span className='font-extrabold text-slate-900'>{startCount}-{endCount}</span> of <span className='font-extrabold text-slate-900'>{totalItems}</span> transactions
+        {t('movement.transactionsCount', { count: `${startCount}-${endCount}`, total: totalItems })}
       </p>
 
       <div className='flex items-center gap-3 self-end sm:self-auto'>
@@ -36,7 +38,7 @@ export function MovementTablePagination({
         >
           {pageSizeOptions.map((size) => (
             <option key={size} value={size}>
-              {size} per page
+              {size} {t('common.perPage')}
             </option>
           ))}
         </select>

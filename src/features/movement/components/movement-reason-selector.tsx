@@ -9,6 +9,7 @@ import {
   Truck,
 } from 'lucide-react';
 import type { MovementType } from '@/services/movement';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly type: MovementType;
@@ -49,6 +50,7 @@ export default function MovementReasonSelector({
   selectedReason,
   onSelectReason,
 }: Props) {
+  const { t } = useLanguage();
   const options =
     type === 'IN' ? IN_REASONS : type === 'OUT' ? OUT_REASONS : RETURN_REASONS;
   const isDamaged = selectedReason === 'Damage';
@@ -57,9 +59,9 @@ export default function MovementReasonSelector({
     <div className='space-y-1.5'>
       <div className='flex items-center justify-between text-xs'>
         <span className='font-black uppercase tracking-wider text-slate-700'>
-          Reason
+          {t('movement.reasonLabel')}
         </span>
-        <span className='text-[10px] font-semibold text-slate-400'>Tap to select</span>
+        <span className='text-[10px] font-semibold text-slate-400'>{t('movement.tapToSelect')}</span>
       </div>
 
       <div className='grid grid-cols-2 sm:grid-cols-4 gap-1.5'>
@@ -92,7 +94,7 @@ export default function MovementReasonSelector({
       {isDamaged && (
         <p className='text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1 flex items-center gap-1.5'>
           <AlertTriangle size={13} className='text-amber-600 shrink-0' />
-          <span>Damaged: Not added to sellable stock (recorded as write-off loss).</span>
+          <span>{t('movement.damagedWriteOffNote')}</span>
         </p>
       )}
     </div>

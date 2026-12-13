@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import type { Movement } from '@/services/movement';
 import { formatDateTime } from '@/utils/date';
+import { useLanguage } from '@/i18n/language-context';
 import MovementTypeBadge from './movement-badge';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function MovementMobileCard({ item, onClick }: Props) {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const isDamaged = Boolean(
     item.isDamaged || item.reference?.toLowerCase() === 'damage',
@@ -52,19 +54,19 @@ export function MovementMobileCard({ item, onClick }: Props) {
       {/* Stats grid */}
       <div className='grid grid-cols-3 gap-2 mb-3'>
         <div className='rounded-xl bg-slate-50 px-3 py-2 text-center'>
-          <p className='text-[10px] text-slate-400 font-semibold uppercase tracking-wide'>Qty</p>
+          <p className='text-[10px] text-slate-400 font-semibold uppercase tracking-wide'>{t('movement.qtyShort')}</p>
           <p className='text-sm font-extrabold text-slate-900'>{qtyDisplay}</p>
         </div>
         <div className='rounded-xl bg-slate-50 px-3 py-2 text-center'>
-          <p className='text-[10px] text-slate-400 font-semibold uppercase tracking-wide'>Stock</p>
+          <p className='text-[10px] text-slate-400 font-semibold uppercase tracking-wide'>{t('products.stock')}</p>
           <span className={`text-xs font-black ${isOut ? 'text-rose-600' : isLow ? 'text-amber-600' : 'text-slate-700'}`}>
-            {isOut ? '0 (Out)' : `${stock} ${item.product?.unit || ''}`}
+            {isOut ? `0 (${t('products.outOfStock')})` : `${stock} ${item.product?.unit || ''}`}
           </span>
         </div>
         <div className='rounded-xl bg-slate-50 px-3 py-2 text-center'>
-          <p className='text-[10px] text-slate-400 font-semibold uppercase tracking-wide'>Cond.</p>
+          <p className='text-[10px] text-slate-400 font-semibold uppercase tracking-wide'>{t('movement.condShort')}</p>
           <span className={`text-xs font-black ${isDamaged ? 'text-rose-600' : 'text-emerald-600'}`}>
-            {isDamaged ? 'Damaged' : 'Good'}
+            {isDamaged ? t('movement.damagedBadge') : t('movement.goodBadge')}
           </span>
         </div>
       </div>

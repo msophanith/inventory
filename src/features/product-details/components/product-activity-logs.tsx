@@ -7,12 +7,14 @@ import { formatDate } from '@/utils/date';
 import { LogActionBadge } from '@/features/logs/components/log-action-badge';
 import { LogUserBadge } from '@/features/logs/components/log-user-badge';
 import { LogDiffModal } from '@/features/logs/components/log-diff-modal';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   productId: string;
 }
 
 export default function ProductActivityLogs({ productId }: Props) {
+  const { t } = useLanguage();
   const [selectedLog, setSelectedLog] = useState<ActivityLog | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -38,16 +40,16 @@ export default function ProductActivityLogs({ productId }: Props) {
           </div>
           <div>
             <h2 className='font-bold text-slate-900 text-base'>
-              Product Activity Logs
+              {t('logs.productLogs')}
             </h2>
             <p className='text-xs text-slate-400 font-medium'>
-              Audit trail of who created and edited this product
+              {t('logs.productLogsDesc')}
             </p>
           </div>
         </div>
 
         <span className='px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700'>
-          {logs.length} {logs.length === 1 ? 'event' : 'events'}
+          {t('logs.logsCount', { count: logs.length })}
         </span>
       </div>
 
@@ -63,9 +65,9 @@ export default function ProductActivityLogs({ productId }: Props) {
           <div className='h-10 w-10 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto'>
             <ShieldCheck size={20} />
           </div>
-          <p className='text-xs font-bold text-slate-700'>No activity logs recorded yet</p>
+          <p className='text-xs font-bold text-slate-700'>{t('products.noActivityLogsYet')}</p>
           <p className='text-[11px] text-slate-400'>
-            Future modifications to this product will be tracked here.
+            {t('products.futureModificationsTracked')}
           </p>
         </div>
       ) : (

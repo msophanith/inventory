@@ -3,6 +3,7 @@ import { calculateMovementItem } from '@/features/report/utils/report-calculator
 import { formatDateTime } from '@/utils/date';
 import { formatCurrencyKhr, formatCurrencyUsd } from '@/utils/currency';
 import { isDamagedMovement } from '@/utils/financial-calculator';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly data: Movement[];
@@ -10,11 +11,12 @@ interface Props {
 }
 
 export function ReportTransactionRows({ data, loading }: Props) {
+  const { t } = useLanguage();
   if (loading) {
     return (
       <tr>
         <td colSpan={6} className='p-10 text-center text-slate-400'>
-          Loading transactions...
+          {t('reports.loadingTransactions')}
         </td>
       </tr>
     );
@@ -24,7 +26,7 @@ export function ReportTransactionRows({ data, loading }: Props) {
     return (
       <tr>
         <td colSpan={6} className='p-12 text-center text-slate-500'>
-          No transaction logs found for this period.
+          {t('reports.noTransactionLogsPeriod')}
         </td>
       </tr>
     );
@@ -61,7 +63,7 @@ export function ReportTransactionRows({ data, loading }: Props) {
             {rawItem.product?.name || rawItem.productId}
           </p>
           <p className='text-xs text-slate-500'>
-            Buy: {formatCurrencyUsd(buyPrice)} | Sell:{' '}
+            {t('reports.buyLabel')} {formatCurrencyUsd(buyPrice)} | {t('reports.sellLabel')}{' '}
             {formatCurrencyUsd(unitPrice)}
           </p>
         </td>
@@ -76,11 +78,11 @@ export function ReportTransactionRows({ data, loading }: Props) {
             </span>
             {isDamaged ? (
               <span className='rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700'>
-                Damaged
+                {t('movement.damagedBadge')}
               </span>
             ) : (
               <span className='rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700'>
-                Good
+                {t('movement.goodBadge')}
               </span>
             )}
           </div>

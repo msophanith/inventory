@@ -102,3 +102,40 @@ export async function fetchMonthTopSellers(
     .sort((a, b) => b.qtySold - a.qtySold)
     .slice(0, limit);
 }
+
+/**
+ * Fetches all StockMovement records for the past `months` calendar months using
+ * chunked 1,000-row range batching so multi-month charts are never truncated.
+ */
+export async function fetchDashboardMonthlyMovements(
+  months = 12,
+): Promise<Movement[]> {
+  const startDate = moment()
+    .utcOffset(PHNOM_PENH_TZ_OFFSET)
+    .startOf('month')
+    .subtract(months - 1, 'months')
+    .toISOString();
+
+  const PAGE_SIZE = 1000;
+  let from = 0;
+  const all: Movement[] = [];
+
+  while (true) {
+    const { data, error } = await supabase
+      .from(TABLE_NAME)
+      .select(
+        'id, productId, type, quantity, unitPrice, isDamaged, reference, createdAt, product:Product(id, name, category, sellPrice, buyPrice)',
+      )
+      .gte('createdAt', startDate)
+      .order('createdAt', { ascending: false })
+      .range(from, from + PAGE_SIZE - 1);
+
+    if (error) throw new Error(error.message);
+    const items = (data || []) as unknown as Movement[];
+    all.push(...items);
+    if (items.length < PAGE_SIZE) break;
+    from += PAGE_SIZE;
+  }
+
+  return all;
+}

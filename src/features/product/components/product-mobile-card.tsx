@@ -2,6 +2,7 @@ import { ChevronRight, Package } from 'lucide-react';
 import type { Product } from '@/services/product';
 import { formatCurrencyUsd, formatCurrencyKhr } from '@/utils/currency';
 import { formatDate } from '@/utils/date';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly product: Product;
@@ -9,16 +10,17 @@ interface Props {
 }
 
 export function ProductMobileCard({ product, onClick }: Props) {
+  const { t } = useLanguage();
   const { quantity, minStock, unit, sellPrice, buyPrice } = product;
 
   let stockBadgeStyle = 'bg-emerald-100 text-emerald-800 border-emerald-200/60';
-  let stockStatus = 'In Stock';
+  let stockStatus = t('products.inStock');
   if (quantity === 0) {
     stockBadgeStyle = 'bg-rose-100 text-rose-800 border-rose-200/60';
-    stockStatus = 'Out of Stock';
+    stockStatus = t('products.outOfStock');
   } else if (quantity <= minStock) {
     stockBadgeStyle = 'bg-amber-100 text-amber-800 border-amber-200/60';
-    stockStatus = 'Low Stock';
+    stockStatus = t('products.lowStock');
   }
 
   return (
@@ -61,7 +63,7 @@ export function ProductMobileCard({ product, onClick }: Props) {
         <div className='rounded-xl bg-slate-50 p-2.5 flex flex-col justify-between'>
           <div className='flex items-center justify-between'>
             <span className='text-[10px] font-bold uppercase tracking-wider text-slate-400'>
-              Stock
+              {t('products.stock')}
             </span>
             <span
               className={`rounded-full border px-2 py-0.5 text-[10px] font-black ${stockBadgeStyle}`}
@@ -72,7 +74,7 @@ export function ProductMobileCard({ product, onClick }: Props) {
           <p className='text-sm font-black text-slate-900 mt-1'>
             {quantity}{' '}
             <span className='text-xs font-semibold text-slate-500'>
-              {unit || 'units'}
+              {unit || t('products.units')}
             </span>
           </p>
         </div>
@@ -80,7 +82,7 @@ export function ProductMobileCard({ product, onClick }: Props) {
         {/* Price Tile (USD + KHR) */}
         <div className='rounded-xl bg-slate-50 p-2.5 flex flex-col justify-between'>
           <span className='text-[10px] font-bold uppercase tracking-wider text-slate-400'>
-            Sell Price
+            {t('products.sellPrice')}
           </span>
           <div className='mt-1'>
             <p className='text-sm font-black text-slate-900'>
@@ -95,7 +97,7 @@ export function ProductMobileCard({ product, onClick }: Props) {
 
       {/* Bottom Row: Cost info & Created date */}
       <div className='flex items-center justify-between pt-1 border-t border-slate-100 text-[11px] text-slate-400 font-medium'>
-        <span>Cost: {formatCurrencyUsd(buyPrice)}</span>
+        <span>{t('products.cost')}: {formatCurrencyUsd(buyPrice)}</span>
         <div className='flex items-center gap-1 group-hover:text-indigo-600 transition-colors'>
           <span>{formatDate(product.createdAt, 'DD MMM YYYY')}</span>
           <ChevronRight size={14} />

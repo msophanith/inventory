@@ -96,14 +96,14 @@ export function PosDiscountModal({
               onClick={() => setDiscType('PERCENT')}
               className={`flex-1 rounded-xl py-2 text-xs font-extrabold cursor-pointer ${discType === 'PERCENT' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-500'}`}
             >
-              Percentage (% Off)
+              {t('pos.percentageOff')}
             </button>
             <button
               type='button'
               onClick={() => setDiscType('FIXED')}
               className={`flex-1 rounded-xl py-2 text-xs font-extrabold cursor-pointer ${discType === 'FIXED' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-500'}`}
             >
-              Fixed Amount ($ Off)
+              {t('pos.fixedAmountOff')}
             </button>
           </div>
 
@@ -140,7 +140,7 @@ export function PosDiscountModal({
           {calcAmount > 0 && (
             <div className='rounded-2xl border border-emerald-200 bg-emerald-50/80 p-2.5 text-center'>
               <p className='text-xs font-bold text-emerald-800'>
-                Discount Savings:
+                {t('pos.discountSavings')}
               </p>
               <p className='text-base font-black text-emerald-600'>
                 -{formatCurrencyUsd(calcAmount)} (
@@ -157,14 +157,14 @@ export function PosDiscountModal({
             onClick={() => handleApply('PERCENT', 0)}
             className='rounded-2xl border border-slate-200 px-4 py-3 text-xs font-extrabold text-rose-600 hover:bg-rose-50 cursor-pointer'
           >
-            Remove
+            {t('pos.remove')}
           </button>
           <button
             type='button'
             onClick={() => handleApply(discType, valNum)}
             className='flex-1 rounded-2xl bg-linear-to-r from-indigo-600 to-purple-600 py-3 text-xs font-black text-white shadow-md hover:from-indigo-700 transition cursor-pointer active:scale-98'
           >
-            Apply Discount
+            {t('pos.applyDiscount')}
           </button>
         </div>
       </div>

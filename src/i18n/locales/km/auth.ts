@@ -17,4 +17,9 @@ export const authKm = {
   stockAuditFeature: 'ត្រួតពិនិត្យស្តុកដោយស្វ័យប្រវត្តិ',
   secureConnection: 'ការតភ្ជាប់មានសុវត្ថិភាពខ្ពស់ · ការពារដោយ Store ID',
   fillDemo: 'បំពេញគណនីសាកល្បង',
+  emailInvalid: 'សូមបញ្ចូលអ៊ីមែលដែលត្រឹមត្រូវ',
+  emailRequired: 'សូមបញ្ចូលអ៊ីមែល',
+  passwordMinLength: 'ពាក្យសម្ងាត់ត្រូវមានយ៉ាងតិច ៦ តួអក្សរ',
+  passwordRequired: 'សូមបញ្ចូលពាក្យសម្ងាត់',
+  togglePassword: 'បង្ហាញ ឬលាក់ពាក្យសម្ងាត់',
 };

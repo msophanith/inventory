@@ -12,6 +12,7 @@ import {
 } from './movement-queries';
 import {
   fetchDashboardMovements,
+  fetchDashboardMonthlyMovements,
   fetchMonthTopSellers,
   type MonthTopSellerItem,
 } from './dashboard-queries';
@@ -102,6 +103,10 @@ export class MovementService {
 
   async getDashboardMovements(limit = 500): Promise<Movement[]> {
     return fetchDashboardMovements(limit);
+  }
+
+  async getDashboardMonthlyMovements(months = 12): Promise<Movement[]> {
+    return fetchDashboardMonthlyMovements(months);
   }
 
   async getMonthTopSellers(limit = 6): Promise<MonthTopSellerItem[]> {

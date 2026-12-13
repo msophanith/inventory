@@ -96,7 +96,7 @@ export function AppleLoginForm({
             type='button'
             onClick={onTogglePassword}
             className='absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer'
-            aria-label='Toggle password visibility'
+            aria-label={t('auth.togglePassword')}
           >
             {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>

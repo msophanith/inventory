@@ -2,6 +2,7 @@ import { Printer } from 'lucide-react';
 import type { Movement } from '@/services/movement';
 import { formatDateTime } from '@/utils/date';
 import { formatCurrencyKhr, formatCurrencyUsd } from '@/utils/currency';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly item: Movement;
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function PosOrderHistoryItem({ item, onRePrint }: Props) {
+  const { t } = useLanguage();
   const total = item.quantity * (item.unitPrice || 0);
 
   return (
@@ -41,7 +43,7 @@ export function PosOrderHistoryItem({ item, onRePrint }: Props) {
           onClick={() => onRePrint(item)}
           className='flex items-center gap-1 rounded-xl bg-slate-900 px-3 py-1.5 text-xs font-black text-white hover:bg-slate-800 transition cursor-pointer'
         >
-          <Printer size={13} /> Re-Print
+          <Printer size={13} /> {t('pos.rePrint')}
         </button>
       </div>
     </div>

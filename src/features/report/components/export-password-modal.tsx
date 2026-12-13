@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Eye, EyeOff, Lock, ShieldCheck, X } from 'lucide-react';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly isOpen: boolean;
@@ -20,17 +21,18 @@ export function ExportPasswordModal({
   onExport,
   exportType,
 }: Props) {
+  const { t } = useLanguage();
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   if (!isOpen) return null;
 
   const typeLabels = {
-    EXCEL: 'Excel Report (.xlsx)',
-    MONTH_CSV: 'Monthly Sales Report (.csv)',
-    TODAY_CSV: "Today's Sales & Net Profit (.csv)",
-    PRODUCT_IN_EXCEL: 'Product Stock In (.xlsx)',
-    NEW_PRODUCT_EXCEL: 'New Product Registration (.xlsx)',
+    EXCEL: `${t('reports.fullSalesMargin')} (.xlsx)`,
+    MONTH_CSV: `${t('reports.monthlySummary')} (.csv)`,
+    TODAY_CSV: `${t('reports.todayExportExcel')} (.csv)`,
+    PRODUCT_IN_EXCEL: `${t('reports.monthlyStockIn')} (.xlsx)`,
+    NEW_PRODUCT_EXCEL: `${t('reports.newProductsAdded')} (.xlsx)`,
   };
 
   const handleExportWithPassword = () => {
@@ -64,7 +66,7 @@ export function ExportPasswordModal({
           </div>
           <div>
             <h3 className='text-lg font-black text-slate-900 tracking-tight'>
-              Protect Export File
+              {t('reports.protectExportFile')}
             </h3>
             <p className='text-xs font-semibold text-emerald-700'>
               {typeLabels[exportType]}
@@ -73,14 +75,13 @@ export function ExportPasswordModal({
         </div>
 
         <p className='mt-4 text-xs text-slate-500 leading-relaxed font-medium'>
-          Enter a password to encrypt this report inside a password-protected
-          ZIP archive, or leave blank for a standard direct download.
+          {t('reports.protectExportDesc')}
         </p>
 
         {/* Password Input Field */}
         <div className='mt-5 space-y-1.5'>
           <label className='text-xs font-extrabold uppercase tracking-wider text-slate-600'>
-            File Password (Optional)
+            {t('reports.filePasswordOptional')}
           </label>
           <div className='relative flex items-center'>
             <input
@@ -90,7 +91,7 @@ export function ExportPasswordModal({
               onKeyDown={(e) => {
                 if (e.key === 'Enter') handleExportWithPassword();
               }}
-              placeholder='Set password for ZIP file...'
+              placeholder={t('reports.setZipPasswordPlaceholder')}
               className='w-full rounded-2xl border border-slate-200 bg-slate-50/70 pl-4 pr-11 py-3 text-sm font-semibold text-slate-800 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20'
             />
             <button
@@ -110,7 +111,7 @@ export function ExportPasswordModal({
             onClick={handleExportWithoutPassword}
             className='w-full sm:w-auto rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 shadow-xs hover:bg-slate-50 transition cursor-pointer active:scale-95 whitespace-nowrap text-center'
           >
-            Download Without Password
+            {t('reports.downloadWithoutPassword')}
           </button>
           <button
             type='button'
@@ -119,7 +120,7 @@ export function ExportPasswordModal({
           >
             <ShieldCheck size={16} className='shrink-0' />
             <span>
-              {password.trim() ? 'Export Protected ZIP' : 'Download File'}
+              {password.trim() ? t('reports.exportReportBtn') : t('reports.exportData')}
             </span>
           </button>
         </div>

@@ -1,6 +1,7 @@
 import { AlertTriangle, ArrowDownLeft, ArrowUpRight } from 'lucide-react';
 import type { ProductReportItem } from '@/features/report/types/report.types';
 import { formatCurrencyKhr, formatCurrencyUsd } from '@/utils/currency';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly data: ProductReportItem[];
@@ -22,15 +23,16 @@ function MarginBar({ pct }: { pct: number }) {
 }
 
 export function ReportProductRows({ data, loading }: Props) {
+  const { t } = useLanguage();
   if (loading) {
     return (
-      <tr><td colSpan={7} className='p-10 text-center text-slate-400'>Loading product report...</td></tr>
+      <tr><td colSpan={7} className='p-10 text-center text-slate-400'>{t('reports.loadingProductReport')}</td></tr>
     );
   }
 
   if (data.length === 0) {
     return (
-      <tr><td colSpan={7} className='p-12 text-center text-slate-500'>No product records found for this period.</td></tr>
+      <tr><td colSpan={7} className='p-12 text-center text-slate-500'>{t('reports.noProductRecordsPeriod')}</td></tr>
     );
   }
 
@@ -44,23 +46,23 @@ export function ReportProductRows({ data, loading }: Props) {
         </td>
 
         <td className='px-6 py-4 text-slate-700'>
-          <div className='text-xs text-slate-500'>Buy: <span className='font-semibold text-slate-800'>{formatCurrencyUsd(item.buyPrice)}</span></div>
-          <div className='text-xs text-slate-500'>Sell: <span className='font-semibold text-slate-800'>{formatCurrencyUsd(item.sellPrice)}</span></div>
+          <div className='text-xs text-slate-500'>{t('reports.buyLabel')} <span className='font-semibold text-slate-800'>{formatCurrencyUsd(item.buyPrice)}</span></div>
+          <div className='text-xs text-slate-500'>{t('reports.sellLabel')} <span className='font-semibold text-slate-800'>{formatCurrencyUsd(item.sellPrice)}</span></div>
         </td>
 
         <td className='px-6 py-4 text-center'>
           <div className='flex items-center justify-center gap-2 flex-wrap'>
             <span className='inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700'>
-              <ArrowUpRight size={12} /> {item.quantitySold} Sold
+              <ArrowUpRight size={12} /> {item.quantitySold} {t('reports.soldShort')}
             </span>
             {item.quantityReturned > 0 && (
               <span className='inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700'>
-                <ArrowDownLeft size={12} /> {item.quantityReturned} Ret
+                <ArrowDownLeft size={12} /> {item.quantityReturned} {t('reports.retShort')}
               </span>
             )}
             {item.quantityDamaged > 0 && (
               <span className='inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-1 text-xs font-bold text-amber-700'>
-                <AlertTriangle size={12} /> {item.quantityDamaged} Dmg
+                <AlertTriangle size={12} /> {item.quantityDamaged} {t('reports.dmgShort')}
               </span>
             )}
           </div>

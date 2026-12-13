@@ -112,7 +112,7 @@ function ScannerContent({ onClose, onDetectedBarcode }: Omit<Props, 'open'>) {
             type='text'
             value={manualCode}
             onChange={(e) => setManualCode(e.target.value)}
-            placeholder='Enter barcode number...'
+            placeholder={t('pos.enterBarcodePlaceholder')}
             className='w-full rounded-xl border border-slate-200 bg-slate-50 pl-3 pr-10 py-2 text-xs font-bold text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none'
           />
           <button

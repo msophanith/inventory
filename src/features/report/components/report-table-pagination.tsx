@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly page: number;
@@ -21,11 +22,11 @@ export function ReportTablePagination({
   onPageChange,
   onPageSizeChange,
 }: Props) {
+  const { t } = useLanguage();
   return (
     <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-2'>
       <div className='text-xs sm:text-sm text-slate-500 font-semibold'>
-        Showing <span className='text-slate-800 font-bold'>{currentCount}</span> of{' '}
-        <span className='text-slate-800 font-bold'>{totalCount}</span> items
+        {t('reports.productBreakdownCount', { count: `${currentCount}/${totalCount}` })}
       </div>
 
       <div className='flex items-center gap-3'>
@@ -36,7 +37,7 @@ export function ReportTablePagination({
         >
           {PAGE_SIZE_OPTIONS.map((size) => (
             <option key={size} value={size}>
-              {size} per page
+              {size} {t('common.perPage')}
             </option>
           ))}
         </select>
@@ -50,7 +51,7 @@ export function ReportTablePagination({
         </button>
 
         <span className='text-xs sm:text-sm font-bold text-slate-700'>
-          Page {page} of {totalPages}
+          {t('common.pageOf', { page, total: totalPages })}
         </span>
 
         <button

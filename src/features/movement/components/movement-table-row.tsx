@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import type { Movement } from '@/services/movement';
 import { formatDateTime } from '@/utils/date';
+import { useLanguage } from '@/i18n/language-context';
 import MovementTypeBadge from './movement-badge';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function MovementTableRow({ item, onClick }: Props) {
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const isDamaged = Boolean(
     item.isDamaged || item.reference?.toLowerCase() === 'damage',
@@ -85,11 +87,11 @@ export function MovementTableRow({ item, onClick }: Props) {
       <td className='px-5 py-3.5'>
         {isDamaged ? (
           <span className='inline-block rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-bold text-rose-700'>
-            Damaged
+            {t('movement.damagedBadge')}
           </span>
         ) : (
           <span className='inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700'>
-            Good
+            {t('movement.goodBadge')}
           </span>
         )}
       </td>

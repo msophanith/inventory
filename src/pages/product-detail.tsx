@@ -63,7 +63,7 @@ const ProductDetailsPage = () => {
       });
       setOpen(false);
     } catch (error) {
-      console.log({ error });
+      console.error('Update stock error:', error);
     }
   };
 

@@ -90,8 +90,8 @@ export function ProductTableHeader({
               type='button'
               onClick={() => onSearchChange('')}
               className='absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition cursor-pointer'
-              title='Clear'
-              aria-label='Clear search query'
+              title={t('common.clear')}
+              aria-label={t('common.clearSearch')}
             >
               <X size={15} />
             </button>

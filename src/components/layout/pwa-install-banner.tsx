@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, Smartphone, X } from 'lucide-react';
+import { useLanguage } from '@/i18n/language-context';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -7,6 +8,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 export function PwaInstallBanner() {
+  const { t } = useLanguage();
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showBanner, setShowBanner] = useState(false);
 
@@ -41,9 +43,9 @@ export function PwaInstallBanner() {
             <Smartphone size={20} />
           </div>
           <div className='min-w-0'>
-            <p className='text-xs font-bold text-slate-100 truncate'>Install Inventory POS App</p>
+            <p className='text-xs font-bold text-slate-100 truncate'>{t('common.installAppTitle')}</p>
             <p className='text-[11px] text-slate-400 font-medium truncate'>
-              Install for instant offline & barcode access
+              {t('common.installAppDesc')}
             </p>
           </div>
         </div>
@@ -55,7 +57,7 @@ export function PwaInstallBanner() {
             className='flex items-center gap-1 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-sm hover:from-blue-600 hover:to-indigo-700 cursor-pointer active:scale-95 transition'
           >
             <Download size={14} />
-            <span>Install</span>
+            <span>{t('common.install')}</span>
           </button>
           <button
             type='button'

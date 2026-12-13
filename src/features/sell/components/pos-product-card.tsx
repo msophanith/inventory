@@ -3,6 +3,7 @@ import { Package, Plus } from 'lucide-react';
 import type { Product } from '@/services/product';
 import { formatCurrencyKhr, formatCurrencyUsd } from '@/utils/currency';
 import { PosProductBadge } from './pos-product-badge';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly product: Product;
@@ -15,6 +16,7 @@ export const PosProductCard = memo(function PosProductCard({
   cartQuantity,
   onAddToCart,
 }: Props) {
+  const { t } = useLanguage();
   const isOutOfStock = product.quantity <= 0;
   const remainingStock = product.quantity - cartQuantity;
 
@@ -66,15 +68,14 @@ export const PosProductCard = memo(function PosProductCard({
 
         {cartQuantity > 0 && (
           <span className='absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[9px] font-black text-white shadow-md ring-2 ring-white z-10'>
-            <span>Cart:</span>
-            <span className='rounded-full bg-white px-1 text-[9px] text-emerald-700 font-extrabold'>{cartQuantity}</span>
+            <span>{t('pos.cartBadge', { qty: cartQuantity })}</span>
           </span>
         )}
 
         {isOutOfStock && (
           <div className='absolute inset-0 bg-slate-900/40 backdrop-blur-[2px] flex items-center justify-center'>
             <span className='px-2.5 py-0.5 rounded-xl bg-rose-600/90 text-white font-black text-[10px] uppercase tracking-wider shadow-lg'>
-              Sold Out
+              {t('pos.soldOut')}
             </span>
           </div>
         )}

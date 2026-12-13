@@ -72,9 +72,9 @@ export default function ProductMovementHistory({ movements }: Props) {
         <table className='w-full border-collapse text-left text-xs'>
           <thead>
             <tr className='border-b border-slate-200 bg-slate-50/80 font-bold uppercase tracking-wider text-slate-500'>
-              <th className='px-4 py-3'>Type</th>
+              <th className='px-4 py-3'>{t('movement.movementType')}</th>
               <th className='px-4 py-3'>
-                {filter === 'RETURN' ? 'Return Qty' : t('movement.quantity')}
+                {filter === 'RETURN' ? t('movement.returnQty') : t('movement.quantity')}
               </th>
               <th className='px-4 py-3'>
                 {filter === 'IN' 
@@ -83,8 +83,8 @@ export default function ProductMovementHistory({ movements }: Props) {
                     ? t('products.sellPrice') 
                     : t('products.price')}
               </th>
-              <th className='px-4 py-3'>Reference / Note</th>
-              <th className='px-4 py-3 text-right'>Date</th>
+              <th className='px-4 py-3'>{t('movement.referenceNote')}</th>
+              <th className='px-4 py-3 text-right'>{t('common.date')}</th>
             </tr>
           </thead>
           <tbody className='divide-y divide-slate-100'>
@@ -110,7 +110,7 @@ export default function ProductMovementHistory({ movements }: Props) {
       </div>
 
       <div className='flex items-center justify-between text-xs font-semibold text-slate-500 pt-1'>
-        <span>Showing {paginatedData.length} of {filteredData.length} entries</span>
+        <span>{t('movement.entriesCount', { count: paginatedData.length, total: filteredData.length })}</span>
         <div className='flex items-center gap-2'>
           <button
             type='button'

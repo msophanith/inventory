@@ -1,4 +1,5 @@
 import { FileText, Printer } from 'lucide-react';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly isGeneratingPdf: boolean;
@@ -19,6 +20,7 @@ export function PosReceiptActions({
   onPrintThermal,
   onClose,
 }: Props) {
+  const { t } = useLanguage();
   return (
     <div className='flex flex-col gap-2 pt-2'>
       <div className='flex gap-2'>
@@ -58,14 +60,14 @@ export function PosReceiptActions({
           onClick={onClose}
           className='flex-1 rounded-xl bg-emerald-600 py-2.5 text-xs font-extrabold text-white hover:bg-emerald-700 cursor-pointer transition shadow-md shadow-emerald-600/20'
         >
-          New Sale
+          {t('pos.newSale')}
         </button>
         <button
           type='button'
           onClick={onClose}
           className='flex-1 rounded-xl border border-slate-200 bg-slate-50 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer transition'
         >
-          Done
+          {t('common.done')}
         </button>
       </div>
     </div>

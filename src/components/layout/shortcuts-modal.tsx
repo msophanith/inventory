@@ -28,7 +28,7 @@ export function ShortcutsModal({ open, onClose }: Props) {
             </div>
             <div>
               <h3 className='text-lg font-bold text-slate-900'>{t('common.shortcutsGuide')}</h3>
-              <p className='text-xs text-slate-400 font-medium'>Press key anytime (when not typing)</p>
+              <p className='text-xs text-slate-400 font-medium'>{t('common.shortcutsHint')}</p>
             </div>
           </div>
 

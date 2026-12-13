@@ -64,7 +64,7 @@ export function MobileNavDrawer({
 
         <div className='px-0.5'>
           <p className='text-xs font-extrabold uppercase tracking-wider text-slate-400'>
-            Navigation Menu
+            {t('common.navigationMenu')}
           </p>
         </div>
 
@@ -83,10 +83,10 @@ export function MobileNavDrawer({
               <div className='flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600'>
                 <Keyboard size={16} />
               </div>
-              <span>Keyboard Shortcuts Guide</span>
+              <span>{t('common.shortcutsGuide')}</span>
             </div>
             <span className='font-mono text-[10px] bg-slate-100 px-2 py-0.5 rounded-md text-slate-500'>
-              Press ?
+              {t('common.pressToToggle')}
             </span>
           </button>
 
@@ -100,7 +100,7 @@ export function MobileNavDrawer({
                   {user?.email}
                 </p>
                 <p className='text-[10px] text-slate-500 font-medium capitalize'>
-                  {role} Session
+                  {role} · {t('common.session')}
                 </p>
               </div>
             </div>
@@ -114,7 +114,7 @@ export function MobileNavDrawer({
               className='flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-100 transition cursor-pointer shrink-0 active:scale-95'
             >
               <LogOut size={13} />
-              <span>Sign Out</span>
+              <span>{t('common.signOut')}</span>
             </button>
           </div>
 

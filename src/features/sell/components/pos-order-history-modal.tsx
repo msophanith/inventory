@@ -5,6 +5,7 @@ import type { ReceiptData } from '@/features/sell/types/sell.types';
 import { formatDate } from '@/utils/date';
 import { generatePdfInvoiceBlob } from '@/features/sell/utils/pdf-generator';
 import { PosOrderHistoryMonthGroup } from './pos-order-history-month-group';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly open: boolean;
@@ -19,6 +20,7 @@ export function PosOrderHistoryModal({
   onClose,
   onOpenReceipt,
 }: Props) {
+  const { t } = useLanguage();
   const [search, setSearch] = useState('');
 
   const saleMovements = useMemo(() => {
@@ -98,7 +100,7 @@ export function PosOrderHistoryModal({
         <div className='flex items-center justify-between border-b border-slate-100 pb-3'>
           <div className='flex items-center gap-2 text-slate-900'>
             <History size={20} className='text-indigo-600' />
-            <h3 className='text-lg font-extrabold'>Receipt & Invoice History</h3>
+            <h3 className='text-lg font-extrabold'>{t('pos.receiptInvoiceHistory')}</h3>
           </div>
           <button
             onClick={onClose}
@@ -117,7 +119,7 @@ export function PosOrderHistoryModal({
             type='text'
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder='Search receipt by Order ID or Product Name...'
+            placeholder={t('pos.searchReceiptPlaceholder')}
             className='w-full rounded-2xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-indigo-500 focus:outline-none'
           />
         </div>
@@ -125,7 +127,7 @@ export function PosOrderHistoryModal({
         <div className='space-y-3 max-h-[420px] overflow-y-auto pr-1'>
           {groupedMovements.length === 0 ? (
             <p className='p-8 text-center text-xs text-slate-400 font-semibold'>
-              No receipts found.
+              {t('pos.noReceiptsFound')}
             </p>
           ) : (
             groupedMovements.map(({ month, items }, index) => (

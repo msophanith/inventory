@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Table } from '@tanstack/react-table';
 import type { Product } from '@/services/product';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly table: Table<Product>;
@@ -17,13 +18,14 @@ export function ProductTablePagination({
   pageCount,
   totalRows,
 }: Props) {
+  const { t } = useLanguage();
   const startRow = totalRows > 0 ? pageIndex * pageSize + 1 : 0;
   const endRow = Math.min((pageIndex + 1) * pageSize, totalRows);
 
   return (
     <div className='flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-500 font-medium'>
       <p className='text-center sm:text-left'>
-        Showing <span className='font-bold text-slate-900'>{startRow}-{endRow}</span> of <span className='font-bold text-slate-900'>{totalRows}</span> products
+        {t('products.productsCount', { count: `${startRow}-${endRow}`, total: totalRows })}
       </p>
 
       <div className='flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto'>
@@ -37,7 +39,7 @@ export function ProductTablePagination({
         </button>
 
         <span className='text-sm font-semibold text-slate-700'>
-          Page {pageIndex + 1} of {pageCount || 1}
+          {t('common.pageOf', { page: pageIndex + 1, total: pageCount || 1 })}
         </span>
 
         <button

@@ -1,6 +1,7 @@
 import { Loader2 } from 'lucide-react';
 import type { MovementType } from '@/services/movement';
 import { formatCurrencyUsd } from '@/utils/currency';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly type: MovementType;
@@ -42,6 +43,7 @@ export default function MovementFormFooter({
   totalValue,
   onClose,
 }: Props) {
+  const { t } = useLanguage();
   return (
     <div className='shrink-0 border-t border-slate-100 bg-white p-3 sm:px-5 sm:py-3.5 flex gap-2.5 shadow-xs'>
       <button
@@ -50,7 +52,7 @@ export default function MovementFormFooter({
         disabled={loading}
         className='flex-1 rounded-xl border border-slate-200 bg-white py-3 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-100 transition-all cursor-pointer active:scale-95 disabled:opacity-50'
       >
-        Cancel
+        {t('common.cancel')}
       </button>
 
       <button

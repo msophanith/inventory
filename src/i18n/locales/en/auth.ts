@@ -17,4 +17,9 @@ export const authEn = {
   stockAuditFeature: 'Instant automated stock auditing',
   secureConnection: 'Encrypted Session · Store ID Protected',
   fillDemo: 'Quick Fill Demo',
+  emailInvalid: 'Enter a valid email',
+  emailRequired: 'Email is required',
+  passwordMinLength: 'Password must be at least 6 characters',
+  passwordRequired: 'Password is required',
+  togglePassword: 'Toggle password visibility',
 };

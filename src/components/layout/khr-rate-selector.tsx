@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Banknote, Check, Edit3, X } from 'lucide-react';
 import { useCurrency } from '@/features/currency/context/currency-context';
+import { useLanguage } from '@/i18n/language-context';
 
 interface KhrRateDropdownProps {
   khrRate: number;
@@ -9,6 +10,7 @@ interface KhrRateDropdownProps {
 }
 
 function KhrRateDropdown({ khrRate, onSave, onClose }: KhrRateDropdownProps) {
+  const { t } = useLanguage();
   const [inputVal, setInputVal] = useState(khrRate.toString());
 
   return (
@@ -17,7 +19,7 @@ function KhrRateDropdown({ khrRate, onSave, onClose }: KhrRateDropdownProps) {
         <div className='flex items-center gap-2'>
           <Banknote size={18} className='text-indigo-600' />
           <h4 className='font-extrabold text-slate-900 text-xs sm:text-sm'>
-            KHR Exchange Rate
+            {t('common.khrExchangeRate')}
           </h4>
         </div>
         <button
@@ -31,7 +33,7 @@ function KhrRateDropdown({ khrRate, onSave, onClose }: KhrRateDropdownProps) {
 
       <div className='space-y-2'>
         <label className='block text-[11px] font-bold text-slate-500 uppercase tracking-wider'>
-          Presets (1 USD to KHR)
+          {t('common.presetsUsdToKhr')}
         </label>
         <div className='grid grid-cols-4 gap-1.5'>
           {[4000, 4100, 4120, 4150].map((rate) => (
@@ -52,7 +54,7 @@ function KhrRateDropdown({ khrRate, onSave, onClose }: KhrRateDropdownProps) {
 
         <div className='pt-1 space-y-1.5'>
           <label className='block text-[11px] font-bold text-slate-500 uppercase tracking-wider'>
-            Custom Rate
+            {t('common.customRate')}
           </label>
           <form
             onSubmit={(e) => {
@@ -72,7 +74,7 @@ function KhrRateDropdown({ khrRate, onSave, onClose }: KhrRateDropdownProps) {
               type='submit'
               className='flex items-center gap-1 rounded-xl bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-xs hover:bg-indigo-700 transition cursor-pointer'
             >
-              <Check size={14} /> Save
+              <Check size={14} /> {t('common.save')}
             </button>
           </form>
         </div>
@@ -82,6 +84,7 @@ function KhrRateDropdown({ khrRate, onSave, onClose }: KhrRateDropdownProps) {
 }
 
 export function KhrRateSelector() {
+  const { t } = useLanguage();
   const { khrRate, setKhrRate } = useCurrency();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -112,7 +115,7 @@ export function KhrRateSelector() {
       <button
         type='button'
         onClick={() => setIsOpen((prev) => !prev)}
-        title='Adjust KHR Exchange Rate'
+        title={t('common.adjustKhrRate')}
         className='group flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-slate-50/80 hover:bg-white hover:border-indigo-200 px-2.5 sm:px-3 py-1 text-xs font-bold text-slate-700 hover:text-indigo-600 transition-all cursor-pointer active:scale-95 shadow-2xs'
       >
         <Banknote

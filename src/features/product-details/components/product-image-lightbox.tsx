@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly open: boolean;
@@ -9,6 +10,7 @@ interface Props {
 }
 
 const ProductImageLightbox = ({ open, src, alt, onClose }: Props) => {
+  const { t } = useLanguage();
   useEffect(() => {
     if (!open) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -31,7 +33,7 @@ const ProductImageLightbox = ({ open, src, alt, onClose }: Props) => {
       <button
         type='button'
         onClick={onClose}
-        aria-label='Close image preview'
+        aria-label={t('products.closeImagePreview')}
         className='absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition hover:bg-white/25 cursor-pointer'
       >
         <X size={20} />

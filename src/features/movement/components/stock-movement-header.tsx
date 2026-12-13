@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import type { MovementType } from '@/services/movement';
 import type { Product } from '@/services/product';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly type: MovementType;
@@ -43,6 +44,7 @@ const TYPE_CONFIG = {
 };
 
 export default function StockMovementHeader({ type, product, onClose }: Props) {
+  const { t } = useLanguage();
   const config = TYPE_CONFIG[type];
   const Icon = config.icon;
   const isOutOfStock = product.quantity <= 0;
@@ -77,7 +79,7 @@ export default function StockMovementHeader({ type, product, onClose }: Props) {
               )}
               <span className='inline-flex items-center gap-1 text-[11px] text-slate-600'>
                 <Package size={12} className='text-slate-400' />
-                Current Stock:
+                {t('products.currentStock')}:
                 <span
                   className={`font-black px-1.5 py-0.2 rounded text-[11px] ${
                     isOutOfStock
@@ -99,7 +101,7 @@ export default function StockMovementHeader({ type, product, onClose }: Props) {
           <button
             type='button'
             onClick={onClose}
-            aria-label='Close modal'
+            aria-label={t('movement.closeModal')}
             className='absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-800 transition-all cursor-pointer active:scale-90'
           >
             <X size={16} />

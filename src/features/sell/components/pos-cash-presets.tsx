@@ -37,7 +37,7 @@ export function PosCashPresets({ total, amountPaid, onSelectAmount }: Props) {
           type='number'
           min='0'
           step='0.01'
-          placeholder='Custom amount ($)'
+          placeholder={t('pos.customAmountUsd')}
           value={customAmt}
           onChange={(e) => handleCustomChange(e.target.value)}
           className='flex-1 text-xs font-black text-slate-800 focus:outline-none bg-transparent placeholder:font-medium placeholder:text-slate-400'
@@ -55,7 +55,7 @@ export function PosCashPresets({ total, amountPaid, onSelectAmount }: Props) {
           onClick={() => onSelectAmount(total)}
           className='rounded-lg bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-700 hover:bg-emerald-200 transition cursor-pointer'
         >
-          Exact Total ({formatCurrencyUsd(total)})
+          {t('pos.exactTotal', { amount: formatCurrencyUsd(total) })}
         </button>
       </div>
 
@@ -102,7 +102,7 @@ export function PosCashPresets({ total, amountPaid, onSelectAmount }: Props) {
         <div className='flex items-center justify-between border-t border-slate-200 pt-2 text-xs'>
           <span className='font-bold text-slate-600 flex items-center gap-1'>
             <Calculator size={13} className='text-indigo-500' />
-            Change Due:
+            {t('pos.changeDue')}
           </span>
           <div className='text-right'>
             <span
@@ -112,7 +112,7 @@ export function PosCashPresets({ total, amountPaid, onSelectAmount }: Props) {
             >
               {amountPaid >= total
                 ? formatCurrencyUsd(changeUsd)
-                : `Insufficient (${formatCurrencyUsd(total - amountPaid)} short)`}
+                : t('pos.insufficientShort', { amount: formatCurrencyUsd(total - amountPaid) })}
             </span>
             {amountPaid >= total && (
               <span className='text-[10px] font-extrabold text-indigo-600 block'>

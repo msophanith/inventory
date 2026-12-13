@@ -77,7 +77,7 @@ export function PosReceiptModal({ receipt, onClose }: Props) {
               type='button'
               onClick={() => playSaleCompletedSound(language)}
               className='p-1.5 rounded-full text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition cursor-pointer'
-              title='Replay vocal notification'
+              title={t('pos.replayVocal')}
             >
               <Volume2 size={16} />
             </button>

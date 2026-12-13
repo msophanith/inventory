@@ -3,6 +3,7 @@ import { AlertTriangle, Calendar, CalendarDays, Search, X } from 'lucide-react';
 import type { MovementType } from '@/services/movement';
 import type { DateRangeFilter } from '@/features/movement/store/use-movement-store';
 import type { MonthOption } from '../utils/movement-month';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly selectedType: MovementType | 'ALL';
@@ -47,6 +48,7 @@ export function MovementTableFilter({
   onSearchChange,
   exportButton,
 }: Props) {
+  const { t } = useLanguage();
   return (
     <div className='flex flex-col gap-3 min-w-0 w-full'>
       {/* Search Bar + Month Dropdown + Type Pills */}
@@ -58,7 +60,7 @@ export function MovementTableFilter({
               type='text'
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder='Search product, note, ID...'
+              placeholder={t('movement.searchPlaceholder')}
               className='w-full rounded-2xl border border-slate-200 bg-white pl-10 pr-9 py-2 sm:py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 shadow-2xs transition-all'
             />
             {searchQuery && (
@@ -66,7 +68,7 @@ export function MovementTableFilter({
                 type='button'
                 onClick={() => onSearchChange('')}
                 className='absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition'
-                aria-label='Clear search'
+                aria-label={t('common.clearSearch')}
               >
                 <X size={14} />
               </button>
@@ -118,7 +120,7 @@ export function MovementTableFilter({
             }`}
           >
             <AlertTriangle size={14} />
-            <span>Damaged</span>
+            <span>{t('movement.damagedBadge')}</span>
           </button>
         </div>
       </div>

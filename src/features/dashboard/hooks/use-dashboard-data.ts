@@ -24,9 +24,19 @@ export function useDashboardData() {
     staleTime: 60 * 1000,
   });
 
+  const {
+    data: monthlyMovements = [],
+    isLoading: isMonthlyLoading,
+  } = useQuery<Movement[]>({
+    queryKey: ['dashboard-monthly-movements', 12],
+    queryFn: () => movementService.getDashboardMonthlyMovements(12),
+    staleTime: 60 * 1000,
+  });
+
   const refreshDashboard = () => {
     queryClient.invalidateQueries({ queryKey: ['productSummary'] });
     queryClient.invalidateQueries({ queryKey: ['dashboard-movements'] });
+    queryClient.invalidateQueries({ queryKey: ['dashboard-monthly-movements'] });
     queryClient.invalidateQueries({ queryKey: ['month-top-sellers'] });
     queryClient.invalidateQueries({ queryKey: ['products-out-of-stock'] });
     queryClient.invalidateQueries({ queryKey: ['products-low-stock'] });
@@ -37,6 +47,8 @@ export function useDashboardData() {
     isSummaryLoading,
     movements,
     isMovementsLoading,
+    monthlyMovements,
+    isMonthlyLoading,
     refreshDashboard,
   };
 }

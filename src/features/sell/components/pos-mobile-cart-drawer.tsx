@@ -47,7 +47,7 @@ export function PosMobileCartDrawer({
     <div className='lg:hidden fixed inset-0 z-50 flex flex-col justify-end'>
       <button
         type='button'
-        aria-label='Close drawer'
+        aria-label={t('pos.closeDrawer')}
         className='fixed inset-0 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200 border-none'
         onClick={onClose}
       />
@@ -65,7 +65,7 @@ export function PosMobileCartDrawer({
                 onClick={onClearCart}
                 className='flex items-center gap-1 text-xs font-bold text-rose-500 hover:text-rose-700 transition cursor-pointer'
               >
-                <Trash2 size={14} /> Clear
+                <Trash2 size={14} /> {t('common.clear')}
               </button>
             )}
             <button
@@ -126,7 +126,7 @@ export function PosMobileCartDrawer({
             className='flex w-full items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-emerald-600 to-teal-600 py-3.5 text-sm font-black text-white shadow-xl shadow-emerald-600/20 active:scale-98 transition disabled:opacity-50 cursor-pointer'
           >
             <CreditCard size={18} />
-            <span>Proceed to Checkout ({formatCurrencyUsd(totalAmount)})</span>
+            <span>{t('pos.proceedToCheckout', { amount: formatCurrencyUsd(totalAmount) })}</span>
           </button>
         </div>
       </div>

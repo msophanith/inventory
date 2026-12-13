@@ -5,6 +5,7 @@ import { MovementPriceInput } from './movement-price-input';
 import MovementReasonSelector from './movement-reason-selector';
 import MovementFormFooter from './movement-form-footer';
 import type { MovementType } from '@/services/movement';
+import { useLanguage } from '@/i18n/language-context';
 
 type Product = {
   quantity: number;
@@ -36,6 +37,7 @@ export default function MovementForm({
   onClose,
   onSubmit,
 }: Props) {
+  const { t } = useLanguage();
   const defaultUnitPrice = useMemo(() => {
     if (type === 'IN') return product.buyPrice ?? product.sellPrice ?? 0;
     return product.sellPrice ?? product.buyPrice ?? 0;
@@ -110,7 +112,7 @@ export default function MovementForm({
           type='text'
           {...register('note')}
           className='w-full rounded-xl border border-slate-200 bg-white py-2 px-3 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20'
-          placeholder='Note or reference # (optional)...'
+          placeholder={t('movement.notePlaceholder')}
         />
       </div>
 

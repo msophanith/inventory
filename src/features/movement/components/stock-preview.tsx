@@ -1,5 +1,6 @@
 import { ArrowRight, AlertTriangle, AlertCircle, Layers } from 'lucide-react';
 import type { MovementType } from '@/services/movement';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly current: number;
@@ -18,6 +19,7 @@ export default function StockPreview({
   isDamaged,
   type,
 }: Props) {
+  const { t } = useLanguage();
   const isNegative = next < 0;
   const isDepleted = next === 0 && current > 0;
   const isLowStock =
@@ -37,7 +39,7 @@ export default function StockPreview({
         <div className='flex-1 rounded-xl bg-slate-100/80 p-2.5 sm:p-3 border border-slate-200/70'>
           <div className='flex items-center gap-1.5 text-slate-500 mb-0.5'>
             <Layers size={13} className='shrink-0' />
-            <p className='text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider'>Current</p>
+            <p className='text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider'>{t('movement.currentLabel')}</p>
           </div>
           <p className='text-xl sm:text-2xl font-black text-slate-800 leading-none'>
             {current}
@@ -85,7 +87,7 @@ export default function StockPreview({
                 isNegative ? 'text-rose-700' : isDepleted ? 'text-amber-700' : 'text-emerald-700'
               }`}
             >
-              Projected
+              {t('movement.projectedLabel')}
             </p>
           </div>
           <p
@@ -109,21 +111,21 @@ export default function StockPreview({
       {isNegative && (
         <div className='mt-2.5 flex items-center gap-2 rounded-xl bg-rose-600 text-white p-2.5 text-xs font-bold shadow-xs animate-in slide-in-from-top-1 duration-150'>
           <AlertTriangle size={15} className='shrink-0 text-amber-300' />
-          <span>Cannot issue {Math.abs(diff)} units! Available stock is only {current}.</span>
+          <span>{t('movement.cannotIssueUnits', { qty: Math.abs(diff), stock: current })}</span>
         </div>
       )}
 
       {isDepleted && !isNegative && (
         <div className='mt-2.5 flex items-center gap-2 rounded-xl bg-amber-500 text-white p-2 text-xs font-bold shadow-xs'>
           <AlertCircle size={14} className='shrink-0' />
-          <span>Warning: Inventory will be completely depleted (0 {unit || 'units'}).</span>
+          <span>{t('movement.depletionWarning', { unit: unit || t('products.units') })}</span>
         </div>
       )}
 
       {isLowStock && !isDepleted && (
         <div className='mt-2.5 flex items-center gap-1.5 rounded-lg bg-amber-50 border border-amber-200 px-2.5 py-1 text-[11px] font-bold text-amber-800'>
           <AlertCircle size={13} className='shrink-0 text-amber-600' />
-          <span>Will reach low stock threshold (≤ {minStock} {unit || 'units'}).</span>
+          <span>{t('movement.lowStockThresholdWarning', { min: minStock ?? 0, unit: unit || t('products.units') })}</span>
         </div>
       )}
     </div>

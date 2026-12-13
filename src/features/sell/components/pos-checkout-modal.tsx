@@ -86,7 +86,7 @@ export function PosCheckoutModal({
           {method === 'CASH' && amountPaid > 0 && amountPaid < total && (
             <div className='flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700'>
               <span className='text-rose-500'>⚠</span>
-              Insufficient — {formatCurrencyUsd(total - amountPaid)} short
+              {t('pos.insufficientShort', { amount: formatCurrencyUsd(total - amountPaid) })}
             </div>
           )}
 
@@ -111,7 +111,7 @@ export function PosCheckoutModal({
               onClick={onClose}
               className='flex-1 rounded-xl border border-slate-200 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer'
             >
-              Cancel
+              {t('common.cancel')}
             </button>
             <button
               type='submit'

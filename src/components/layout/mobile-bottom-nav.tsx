@@ -115,7 +115,7 @@ export default function MobileBottomNav() {
                     : 'font-semibold text-slate-500'
                 }`}
               >
-                Menu
+                {t('common.menu')}
               </span>
             </button>
           </div>

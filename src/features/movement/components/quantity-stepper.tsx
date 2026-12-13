@@ -1,4 +1,5 @@
 import { Minus, Plus, RotateCcw } from 'lucide-react';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly value: number;
@@ -21,6 +22,7 @@ export default function QuantityStepper({
   isDamaged,
   maxAvailable,
 }: Props) {
+  const { t } = useLanguage();
   const isInvalid = newStock < 0;
   const delta = newStock - currentStock;
 
@@ -35,11 +37,11 @@ export default function QuantityStepper({
       {/* Label and Live Stock Change Preview */}
       <div className='flex items-center justify-between text-xs'>
         <span className='font-black uppercase tracking-wider text-slate-700'>
-          Quantity ({unit})
+          {t('movement.quantity')} ({unit})
         </span>
 
         <div className='flex items-center gap-1.5'>
-          <span className='text-slate-400 font-medium'>Stock:</span>
+          <span className='text-slate-400 font-medium'>{t('products.stock')}:</span>
           <span className='font-bold text-slate-600'>{currentStock}</span>
           <span className='text-slate-300'>➔</span>
           <span
@@ -51,7 +53,7 @@ export default function QuantityStepper({
                 : 'bg-emerald-100 text-emerald-800'
             }`}
           >
-            {isDamaged ? `${currentStock} ${unit} (Damaged)` : `${newStock} ${unit}`}
+            {isDamaged ? `${currentStock} ${unit} (${t('movement.damagedBadge')})` : `${newStock} ${unit}`}
           </span>
           {!isDamaged && delta !== 0 && (
             <span className={`text-[10px] font-extrabold ${delta > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
@@ -68,7 +70,7 @@ export default function QuantityStepper({
           disabled={value <= 1}
           onClick={() => onChange(Math.max(1, value - 1))}
           className='flex h-11 w-12 sm:h-12 sm:w-14 items-center justify-center rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all cursor-pointer active:scale-95 disabled:opacity-30 disabled:pointer-events-none font-black text-lg shadow-2xs'
-          aria-label='Decrease quantity'
+          aria-label={t('movement.decreaseQty')}
         >
           <Minus size={18} />
         </button>
@@ -91,7 +93,7 @@ export default function QuantityStepper({
           type='button'
           onClick={() => onChange(value + 1)}
           className='flex h-11 w-12 sm:h-12 sm:w-14 items-center justify-center rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 transition-all cursor-pointer active:scale-95 font-black text-lg shadow-xs shadow-indigo-600/20'
-          aria-label='Increase quantity'
+          aria-label={t('movement.increaseQty')}
         >
           <Plus size={18} />
         </button>
@@ -116,7 +118,7 @@ export default function QuantityStepper({
             onClick={() => onChange(maxAvailable)}
             className='rounded-lg border border-rose-200 bg-rose-50 px-2 py-1 text-xs font-black text-rose-700 hover:bg-rose-100 transition-all cursor-pointer active:scale-95'
           >
-            All ({maxAvailable})
+            {t('common.all')} ({maxAvailable})
           </button>
         )}
 
@@ -124,17 +126,17 @@ export default function QuantityStepper({
           <button
             type='button'
             onClick={() => onChange(1)}
-            title='Reset to 1'
+            title={t('movement.resetToOne')}
             className='flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-slate-400 hover:text-slate-700 transition-all cursor-pointer active:scale-95'
           >
-            <RotateCcw size={10} /> Reset
+            <RotateCcw size={10} /> {t('common.reset')}
           </button>
         )}
       </div>
 
       {isInvalid && (
         <p className='text-[11px] font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-2 py-1 text-center'>
-          ⚠️ Quantity exceeds current stock (Available: {currentStock} {unit})
+          ⚠️ {t('movement.exceedsStockWarning', { stock: `${currentStock} ${unit}` })}
         </p>
       )}
     </div>

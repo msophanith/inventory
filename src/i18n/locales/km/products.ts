@@ -82,4 +82,11 @@ export const productsKm = {
   imageUploadError: 'ការបង្ហោះរូបភាពទំនិញបានបរាជ័យ',
   imageTooLargeError: 'ទំហំរូបភាពមិនត្រូវលើសពី 5MB ទេ',
   invalidImageTypeError: 'សូមជ្រើសរើសឯកសាររូបភាពដែលត្រឹមត្រូវ',
+  productDeleted: 'បានលុបទំនិញដោយជោគជ័យ!',
+  productDeleteError: 'ការលុបទំនិញបានបរាជ័យ',
+  productsCount: 'បង្ហាញ {count} នៃ {total} ទំនិញ',
+  noActivityLogsYet: 'មិនទាន់មានកំណត់ត្រាសកម្មភាពទេ',
+  futureModificationsTracked:
+    'ការកែប្រែនាពេលអនាគតលើទំនិញនេះនឹងត្រូវបានកត់ត្រានៅទីនេះ។',
+  closeImagePreview: 'បិទការមើលរូបភាព',
 };

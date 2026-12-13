@@ -12,7 +12,7 @@ export default function AppLayout() {
   const { isHelpOpen, setIsHelpOpen } = useKeyboardShortcuts();
 
   return (
-    <div className='flex min-h-screen bg-slate-100'>
+    <div className='flex min-h-screen bg-[#F4F5F9]'>
       <Sidebar />
 
       <div className='flex flex-1 flex-col min-w-0 w-full'>

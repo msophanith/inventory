@@ -47,7 +47,7 @@ export function ExportCenterModal({ isOpen, onClose, onSelectExport }: Props) {
                   {t('reports.exportCenter')}
                 </h2>
                 <span className='rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800 border border-emerald-200/60'>
-                  5 Formats
+                  {t('reports.formatsCount')}
                 </span>
               </div>
               <p className='text-xs sm:text-sm text-slate-500 font-medium mt-0.5'>
@@ -75,14 +75,14 @@ export function ExportCenterModal({ isOpen, onClose, onSelectExport }: Props) {
         <div className='flex items-center justify-between border-t border-slate-100 bg-slate-50/70 px-6 py-3.5 text-xs font-semibold text-slate-500'>
           <div className='flex items-center gap-1.5 text-slate-500'>
             <ShieldCheck size={14} className='text-emerald-600' />
-            <span>Optional ZIP encryption available on export</span>
+            <span>{t('reports.zipEncryptionHint')}</span>
           </div>
           <button
             type='button'
             onClick={onClose}
             className='text-xs font-bold text-slate-500 hover:text-slate-800 transition cursor-pointer'
           >
-            Cancel
+            {t('common.cancel')}
           </button>
         </div>
       </div>

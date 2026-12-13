@@ -1,28 +1,38 @@
+import { useMemo } from 'react';
 import * as yup from 'yup';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useAuth } from '@/features/auth/use-auth';
+import { useLanguage } from '@/i18n/language-context';
 
 import { isMobileDevice } from '@/utils/device';
 
-const loginSchema = yup.object({
-  email: yup
-    .string()
-    .email('Enter a valid email')
-    .required('Email is required'),
-  password: yup
-    .string()
-    .min(6, 'Password must be at least 6 characters')
-    .required('Password is required'),
-});
-
-export type LoginFormValues = yup.InferType<typeof loginSchema>;
+export interface LoginFormValues {
+  email: string;
+  password: string;
+}
 
 const useLogin = () => {
   const { signIn } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
+
+  const loginSchema = useMemo(
+    () =>
+      yup.object({
+        email: yup
+          .string()
+          .email(t('auth.emailInvalid'))
+          .required(t('auth.emailRequired')),
+        password: yup
+          .string()
+          .min(6, t('auth.passwordMinLength'))
+          .required(t('auth.passwordRequired')),
+      }),
+    [t],
+  );
 
   const form = useForm<LoginFormValues>({
     resolver: yupResolver(loginSchema),

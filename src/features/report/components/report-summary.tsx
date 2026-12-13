@@ -54,10 +54,10 @@ export function ReportSummary({ summary, monthLabel }: Props) {
           khrAmount={summary.totalCost}
           theme='indigo'
           icon={Package}
-          footerLeft={<span>COGS Inventory Cost</span>}
+          footerLeft={<span>{t('reports.cogsInventoryCost')}</span>}
           footerRight={
             <span className='rounded-full bg-white/80 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 border border-indigo-200/60'>
-              {summary.totalItemsSold} units
+              {summary.totalItemsSold} {t('reports.units')}
             </span>
           }
         />

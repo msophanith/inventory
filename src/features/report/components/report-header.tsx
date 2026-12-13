@@ -63,7 +63,7 @@ export function ReportHeader({
           type='button'
           onClick={onRefresh}
           disabled={isRefreshing}
-          title='Refresh Data'
+          title={t('reports.refreshData')}
           className='flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-xs transition hover:bg-slate-50 hover:border-slate-300 active:scale-95 disabled:opacity-50 cursor-pointer'
         >
           <RefreshCw size={18} className={isRefreshing ? 'animate-spin text-emerald-600' : 'transition-transform hover:rotate-45'} />

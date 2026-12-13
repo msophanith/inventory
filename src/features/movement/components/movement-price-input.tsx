@@ -2,6 +2,7 @@ import type { UseFormRegister } from 'react-hook-form';
 import { DollarSign, RotateCcw } from 'lucide-react';
 import { formatCurrencyKhr, formatCurrencyUsd } from '@/utils/currency';
 import type { MovementType } from '@/services/movement';
+import { useLanguage } from '@/i18n/language-context';
 import type { FormValues } from './movement-form';
 
 interface Props {
@@ -23,6 +24,7 @@ export function MovementPriceInput({
   register,
   onResetPrice,
 }: Props) {
+  const { t } = useLanguage();
   const isCustom = Math.abs((unitPrice || 0) - defaultUnitPrice) > 0.001;
 
   const label =
@@ -43,7 +45,7 @@ export function MovementPriceInput({
                 onClick={onResetPrice}
                 className='flex items-center gap-1 text-[10px] font-bold text-indigo-600 hover:text-indigo-800'
               >
-                <RotateCcw size={10} /> Reset (${defaultUnitPrice.toFixed(2)})
+                <RotateCcw size={10} /> {t('common.reset')} (${defaultUnitPrice.toFixed(2)})
               </button>
             )}
           </div>
@@ -61,7 +63,7 @@ export function MovementPriceInput({
             />
           </div>
           <p className='text-[10px] font-medium text-slate-400 mt-1 pl-0.5'>
-            Rate: {formatCurrencyKhr(unitPrice || 0)} / unit
+            {t('movement.ratePerUnit', { price: formatCurrencyKhr(unitPrice || 0) })}
           </p>
         </div>
 
@@ -69,7 +71,7 @@ export function MovementPriceInput({
         <div className='border-t sm:border-t-0 sm:border-l border-slate-200 pt-2 sm:pt-0 sm:pl-3 flex sm:flex-col justify-between items-center sm:items-end'>
           <div className='text-left sm:text-right'>
             <span className='text-[11px] font-bold text-slate-500 uppercase tracking-wider block'>
-              Total ({quantity} pcs)
+              {t('movement.totalPieces', { qty: quantity })}
             </span>
             <span className='text-lg sm:text-xl font-black text-emerald-600 leading-tight block'>
               {formatCurrencyUsd(totalValue)}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 import type { CartItem } from '@/features/sell/types/sell.types';
 import { formatCurrencyUsd } from '@/utils/currency';
+import { useLanguage } from '@/i18n/language-context';
 
 interface Props {
   readonly item: CartItem;
@@ -22,6 +23,7 @@ export function PosCartItem({
   onRemove,
   onStockExceeded,
 }: Props) {
+  const { t } = useLanguage();
   const [isEditingPrice, setIsEditingPrice] = useState(false);
   const [customPrice, setCustomPrice] = useState(item.unitPrice.toString());
   const [isEditingUnit, setIsEditingUnit] = useState(false);
@@ -109,7 +111,7 @@ export function PosCartItem({
               <button
                 type='button'
                 onClick={() => setIsEditingPrice(true)}
-                title='Edit Price'
+                title={t('pos.editPrice')}
               className='cursor-pointer font-bold text-slate-500 hover:text-emerald-600 transition-colors underline decoration-dashed decoration-slate-300 underline-offset-2 hover:decoration-emerald-400'
               >
                 {formatCurrencyUsd(item.unitPrice)}
@@ -132,7 +134,7 @@ export function PosCartItem({
             <button
               type='button'
               onClick={() => setIsEditingUnit(true)}
-              title='Edit Unit'
+              title={t('pos.editUnit')}
               className='cursor-pointer font-bold text-slate-500 hover:text-indigo-600 transition-colors underline decoration-dashed decoration-slate-300 underline-offset-2 hover:decoration-indigo-400'
             >
               {item.unit || item.product.unit || 'pcs'}

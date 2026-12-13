@@ -82,4 +82,11 @@ export const productsEn = {
   imageUploadError: 'Failed to upload product image',
   imageTooLargeError: 'Image file size must not exceed 5MB',
   invalidImageTypeError: 'Please select a valid image file',
+  productDeleted: 'Product deleted successfully!',
+  productDeleteError: 'Failed to delete product',
+  productsCount: 'Showing {count} of {total} products',
+  noActivityLogsYet: 'No activity logs recorded yet',
+  futureModificationsTracked:
+    'Future modifications to this product will be tracked here.',
+  closeImagePreview: 'Close image preview',
 };

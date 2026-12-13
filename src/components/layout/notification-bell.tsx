@@ -2,8 +2,10 @@ import { useState, useRef, useEffect } from 'react';
 import { Bell, AlertTriangle, PackageX, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useLowStockNotifications } from '@/features/product/hooks/use-low-stock-notifications';
+import { useLanguage } from '@/i18n/language-context';
 
 export function NotificationBell() {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -24,7 +26,7 @@ export function NotificationBell() {
       <button
         type='button'
         onClick={() => setIsOpen((prev) => !prev)}
-        title='Stock Alert Notifications'
+        title={t('common.stockAlertNotifications')}
         className='relative flex h-9 w-9 items-center justify-center rounded-2xl border border-slate-200/80 bg-white/90 text-slate-600 hover:bg-white hover:text-indigo-600 hover:border-indigo-200 hover:shadow-xs transition-all cursor-pointer active:scale-95 shadow-2xs'
       >
         <Bell size={17} />
@@ -42,10 +44,10 @@ export function NotificationBell() {
               <div className='flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 text-rose-600'>
                 <Bell size={16} />
               </div>
-              <h4 className='font-extrabold text-slate-900 text-sm'>Stock Alerts</h4>
+              <h4 className='font-extrabold text-slate-900 text-sm'>{t('common.stockAlerts')}</h4>
             </div>
             <span className='rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-extrabold text-rose-700 uppercase'>
-              {totalAlertCount} Items Need Attention
+              {t('common.itemsNeedAttention', { count: totalAlertCount })}
             </span>
           </div>
 
@@ -53,8 +55,8 @@ export function NotificationBell() {
             {totalAlertCount === 0 ? (
               <div className='flex flex-col items-center justify-center py-6 text-center text-slate-400 space-y-1.5'>
                 <CheckCircle2 size={32} className='text-emerald-500' />
-                <p className='text-xs font-bold text-slate-700'>All Items Healthy!</p>
-                <p className='text-[11px] text-slate-400'>No low-stock or out-of-stock warnings.</p>
+                <p className='text-xs font-bold text-slate-700'>{t('common.allItemsHealthy')}</p>
+                <p className='text-[11px] text-slate-400'>{t('common.noStockWarnings')}</p>
               </div>
             ) : (
               <>
@@ -71,7 +73,7 @@ export function NotificationBell() {
                       <PackageX size={18} className='text-rose-600 shrink-0' />
                       <div className='min-w-0'>
                         <p className='text-xs font-bold text-slate-900 truncate'>{p.name}</p>
-                        <p className='text-[10px] text-rose-600 font-semibold'>Out of Stock (0 {p.unit})</p>
+                        <p className='text-[10px] text-rose-600 font-semibold'>{t('products.outOfStock')} (0 {p.unit})</p>
                       </div>
                     </div>
                     <ChevronRight size={16} className='text-slate-400 group-hover:translate-x-0.5 transition shrink-0' />
@@ -91,7 +93,7 @@ export function NotificationBell() {
                       <AlertTriangle size={18} className='text-amber-600 shrink-0' />
                       <div className='min-w-0'>
                         <p className='text-xs font-bold text-slate-900 truncate'>{p.name}</p>
-                        <p className='text-[10px] text-amber-700 font-semibold'>Low Stock ({p.quantity} / min {p.minStock} {p.unit})</p>
+                        <p className='text-[10px] text-amber-700 font-semibold'>{t('products.lowStock')} ({p.quantity} / {t('products.minStock')} {p.minStock} {p.unit})</p>
                       </div>
                     </div>
                     <ChevronRight size={16} className='text-slate-400 group-hover:translate-x-0.5 transition shrink-0' />
