@@ -19,6 +19,7 @@
     "@tanstack/react-virtual": "^3.14.9",
     "@zip.js/zip.js": "^2.8.34",
     "chart.js": "^4.5.1",
+    "framer-motion": "^15.0.2",
     "goey-toast": "^0.5.0",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.23.0",
