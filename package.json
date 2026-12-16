@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "test": "rm -rf .tmp-test && tsc -p tsconfig.test.json && node --test .tmp-test/tests/*.test.js && rm -rf .tmp-test",
     "preview": "vite preview",
     "clean": "yarn cache clean && rm -rf dist && rm -rf node_modules && rm -rf yarn.lock && yarn install"
   },
@@ -33,6 +34,7 @@
     "react-hook-form": "^7.81.0",
     "react-router-dom": "^7.18.1",
     "tailwindcss": "^4.3.2",
+    "ua-parser-js": "^2.0.11",
     "uuid": "^14.0.1",
     "xlsx": "^0.18.5",
     "yup": "^1.7.1",

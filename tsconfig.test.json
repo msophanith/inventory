@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.node.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "outDir": "./.tmp-test",
+    "rootDir": ".",
+    "lib": ["ES2023", "DOM"]
+  },
+  "include": [
+    "api/**/*.ts",
+    "src/features/auth/utils/login-event-client.ts",
+    "tests/**/*.ts"
+  ]
+}

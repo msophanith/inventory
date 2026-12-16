@@ -1,8 +1,10 @@
-import { createContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useEffect, useState, type ReactNode } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase } from '@/utils/supabase';
 import type { AuthUser, UserRole } from '@/types/auth';
 import { telegramService } from '@/services/telegram';
+import { notifyServerLoginEvent } from '@/features/auth/utils/login-event-client';
+import { fetchAuthUserWithRole } from '@/features/auth/utils/profile-loader';
 
 interface AuthContextValue {
   user: AuthUser | null;
@@ -29,68 +31,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const loadUserWithRole = async (sessionUser: User | null) => {
+  const loadUserWithRole = useCallback(async (sessionUser: User | null) => {
     if (!sessionUser) {
       setUser(null);
       setLoading(false);
       return null;
     }
 
-    try {
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('role, full_name')
-        .eq('id', sessionUser.id)
-        .maybeSingle();
-
-      const rawRole = (
-        profile?.role ||
-        sessionUser.user_metadata?.role ||
-        sessionUser.app_metadata?.role
-      )
-        ?.toString()
-        .toLowerCase();
-
-      const role: UserRole = rawRole === 'admin' ? 'admin' : 'cashier';
-
-      const authUser: AuthUser = {
-        ...sessionUser,
-        role,
-        fullName:
-          profile?.full_name ?? sessionUser.user_metadata?.full_name ?? null,
-      };
-
-      setUser(authUser);
-      return authUser;
-    } catch (err) {
-      console.error('[AuthProvider] Error loading user profile:', err);
-      const fallbackUser: AuthUser = {
-        ...sessionUser,
-        role: 'admin',
-        fullName: null,
-      };
-      setUser(fallbackUser);
-      return fallbackUser;
-    } finally {
-      setLoading(false);
-    }
-  };
+    const authUser = await fetchAuthUserWithRole(sessionUser);
+    setUser(authUser);
+    setLoading(false);
+    return authUser;
+  }, []);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      loadUserWithRole(session?.user ?? null);
+    supabase.auth.getSession().then(({ data: { session: currentSession } }) => {
+      setSession(currentSession);
+      void loadUserWithRole(currentSession?.user ?? null);
     });
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session);
-      loadUserWithRole(session?.user ?? null);
+    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      setSession(nextSession);
+      void loadUserWithRole(nextSession?.user ?? null);
     });
 
     return () => subscription.unsubscribe();
-  }, []);
+  }, [loadUserWithRole]);
 
   const role: UserRole = user?.role ?? 'cashier';
   const isAdmin = role === 'admin';
@@ -109,14 +77,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     if (data.user) {
-      const authUser = await loadUserWithRole(data.user);
-      if (authUser) {
-        void telegramService.sendLoginNotification({
-          email: authUser.email ?? '',
-          role: authUser.role,
-          fullName: authUser.fullName,
-        });
-      }
+      await loadUserWithRole(data.user);
+    }
+
+    if (data.session?.access_token) {
+      void notifyServerLoginEvent(data.session.access_token);
     }
 
     return { error: null };

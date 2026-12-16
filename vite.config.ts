@@ -3,11 +3,13 @@ import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { devApiPlugin } from './scripts/vite-api-dev-plugin.ts';
 
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    devApiPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'masked-icon.svg', 'sounds/*.mp3'],
@@ -46,6 +48,7 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         navigateFallback: 'index.html',
+        navigateFallbackDenylist: [/^\/api\//],
       },
     }),
   ],
